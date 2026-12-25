@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Визуальный Планировщик v0.5.1 (Electron)</title>
+    <title>Визуальный Планировщик v0.6.5 (Electron)</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="attachments.css" />
   </head>
@@ -11,18 +11,38 @@
     <div id="app">
       <!-- HEADER -->
       <div id="header">
-        <button id="btn-new-ws" title="Новое рабочее пространство">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 1.5h6l3.5 3.5v9.5a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z"/><path d="M9 1.5v4h3.5"/><line x1="5" y1="8.5" x2="9" y2="8.5"/><line x1="5" y1="11" x2="9" y2="11"/></svg>
+        <button id="btn-new-ws" data-i18n-title="Создать" title="Создать">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.5H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/><path d="M9.5 1.5V4.5h3v2"/><path d="M12 9.5v5M9.5 12h5"/></svg>
         </button>
-        <button id="btn-save-ws" title="Сохранить в файл (Ctrl+S)">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2.5a1 1 0 0 1 1-1h7.5l2.5 2.5v9.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><rect x="5" y="1.5" width="5" height="3" rx="0.5"/><rect x="4.5" y="8.5" width="6" height="4.5" rx="0.5"/></svg>
+        <button id="btn-new-asm" data-i18n-title="Создать сборку (*.gmemas)" title="Создать сборку (*.gmemas)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="13" height="13" rx="2"/><path d="M2.5 4.5h11"/><path d="M8 7.5v4M6 9.5h4"/></svg>
         </button>
-        <button id="btn-save-as-ws" title="Сохранить как... (Ctrl+Shift+S)" style="display:none;">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2.5a1 1 0 0 1 1-1h7.5l2.5 2.5v9.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><rect x="5" y="1.5" width="5" height="3" rx="0.5"/><rect x="4.5" y="8.5" width="6" height="4.5" rx="0.5"/><line x1="8" y1="9.5" x2="8" y2="12"/><line x1="6.5" y1="10.5" x2="9.5" y2="10.5"/></svg>
+        <button id="btn-save-ws" data-i18n-title="Сохранить (Ctrl+S)" title="Сохранить (Ctrl+S)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5a1 1 0 0 1 1-1h6.5l3.5 3.5v7a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/><path d="M5.5 2.5V6h4V2.5"/><path d="M4.5 13.5V10a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v3.5"/></svg>
         </button>
-        <button id="btn-load-ws" title="Загрузить из файла">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3a1 1 0 0 1 1-1h3.5l2 2h4.5a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1z"/><line x1="8" y1="7" x2="8" y2="11.5"/><polyline points="6,9.5 8,7 10,9.5"/></svg>
+        <button id="btn-save-as-ws" data-i18n-title="Сохранить как... (Ctrl+Shift+S)" title="Сохранить как... (Ctrl+Shift+S)" style="display:none;">
+          <svg width="18" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1V5L9 2.5z"/><path d="M5 2.5V5h3V2.5"/><path d="M4 13.5V10a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v3.5"/><path d="M16.5 4.5v6M13.5 7.5h6"/></svg>
         </button>
+        <button id="btn-load-ws" data-i18n-title="Открыть" title="Открыть">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3.5l1.5 2h5a1 1 0 0 1 1 1z"/></svg>
+        </button>
+        <!-- v0.5.12: меню экспорта перенесено к кнопке «Открыть»; кнопка —
+             значок «листок с загнутым углом и стрелкой вбок» в стиле
+             соседних значков, без текста -->
+        <div class="export-dropdown">
+          <button class="export-dropdown-btn" onclick="toggleExportDropdown(event)" data-i18n-title="Экспорт (граф, Гант, канбан — PNG/SVG)" title="Экспорт (граф, Гант, канбан — PNG/SVG)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4.5a1 1 0 0 0 1-1V5L8.5 1.5z"/><path d="M5.5 1.5V5h3V1.5"/><path d="M9.5 8.5h5.5"/><path d="M13 6.5l2 2-2 2"/></svg>
+          </button>
+          <div class="export-dropdown-menu" id="export-dropdown-menu">
+            <div class="edm-item" onclick="exportGraphSVG()" data-i18n="🖼️ Граф (SVG)">🖼️ Граф (SVG)</div>
+            <div class="edm-item" onclick="exportGraphPNG()" data-i18n="📷 Граф (PNG)">📷 Граф (PNG)</div>
+            <div class="edm-item" onclick="exportGanttPNG()" data-i18n="📊 Гант (PNG)">📊 Гант (PNG)</div>
+            <div class="edm-item" onclick="exportGanttSVG()" data-i18n="📊 Гант (SVG)">📊 Гант (SVG)</div>
+            <div class="edm-item" onclick="exportKanbanSVG()" data-i18n="📋 Канбан (SVG)">📋 Канбан (SVG)</div>
+            <div class="edm-item" onclick="exportKanbanPNG()" data-i18n="📋 Канбан (PNG)">📋 Канбан (PNG)</div>
+            <div class="edm-item" onclick="openCsvExportDialog()" data-i18n="📄 Таблица (CSV)">📄 Таблица (CSV)</div>
+          </div>
+        </div>
         <div
           style="
             width: 1px;
@@ -31,9 +51,15 @@
             margin: 0 4px;
           "
         ></div>
-        <button id="btn-undo" title="Отменить (Ctrl+Z)" disabled>←</button>
-        <button id="btn-redo" title="Повторить (Ctrl+Y)" disabled>→</button>
-        <button id="btn-json-editor" title="JSON редактор">{ }</button>
+        <button id="btn-undo" data-i18n-title="Отменить (Ctrl+Z)" title="Отменить (Ctrl+Z)" disabled>←</button>
+        <button id="btn-redo" data-i18n-title="Повторить (Ctrl+Y)" title="Повторить (Ctrl+Y)" disabled>→</button>
+        <button id="btn-json-editor" data-i18n-title="JSON редактор" title="JSON редактор">{ }</button>
+        <!-- v0.6.5: кнопка «Обновить» — пересчитать группы раскладки
+             (неактивна, если групп нет); Ctrl+клик открывает отладочное
+             меню движка раскладки (раньше была отдельная кнопка) -->
+        <button id="btn-recalc-groups" class="is-disabled" title="Обновить: пересчитать группы раскладки. Ctrl+клик — отладочные параметры раскладки">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
         <div
           style="
             width: 1px;
@@ -44,29 +70,62 @@
         ></div>
         <div id="search-container" style="position:relative;display:flex;align-items:center;">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:6px;top:5px;pointer-events:none;z-index:1;"><circle cx="7" cy="7" r="4.5"/><line x1="10.2" y1="10.2" x2="14" y2="14"/></svg>
-          <input id="search-input" type="text" placeholder="Поиск блоков..." title="Поиск по названию, примечанию и задачам" style="background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-primary);padding:3px 6px 3px 24px;border-radius:4px;font-size:12px;width:160px;outline:none;" />
-          <button id="search-clear" title="Очистить поиск" style="display:none;position:absolute;right:2px;top:2px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:2px 4px;line-height:1;">✕</button>
-          <button id="search-replace-toggle" title="Найти и заменить" style="margin-left:2px;background:var(--bg-tertiary);border:1px solid var(--border-color);color:var(--text-secondary);cursor:pointer;font-size:11px;padding:3px 5px;border-radius:3px;line-height:1;">⇄</button>
+          <input id="search-input" type="text" data-i18n-placeholder="Поиск блоков..." placeholder="Поиск блоков..." data-i18n-title="Поиск по названию, примечанию и задачам" title="Поиск по названию, примечанию и задачам" style="background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-primary);padding:3px 6px 3px 24px;border-radius:4px;font-size:12px;width:160px;outline:none;" />
+          <button id="search-clear" data-i18n-title="Очистить поиск" title="Очистить поиск" style="display:none;position:absolute;right:2px;top:2px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:14px;padding:2px 4px;line-height:1;">✕</button>
+          <button id="search-replace-toggle" data-i18n-title="Найти и заменить" title="Найти и заменить" style="margin-left:2px;background:var(--bg-tertiary);border:1px solid var(--border-color);color:var(--text-secondary);cursor:pointer;font-size:11px;padding:3px 5px;border-radius:3px;line-height:1;">⇄</button>
+          <!-- v0.5.12: стили кнопки-воронки перенесены в styles.css (#filter-toggle),
+               иначе inline-стили перебивали вжатое состояние .active -->
+          <button id="filter-toggle" data-i18n-title="Фильтр блоков" title="Фильтр блоков">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14L10 8.6V13l-4 2.2V8.6L1 2z"/></svg>
+          </button>
           <div id="search-replace-panel" style="display:none;position:absolute;top:28px;left:0;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:4px;padding:6px 8px;z-index:200;gap:4px;flex-direction:column;min-width:240px;box-shadow:0 4px 12px var(--shadow);">
             <div style="display:flex;align-items:center;gap:4px;">
-              <input id="replace-input" type="text" placeholder="Заменить на..." style="flex:1;background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-primary);padding:3px 6px;border-radius:3px;font-size:12px;outline:none;" />
-              <button id="btn-replace-one" title="Заменить" style="background:var(--accent-bg);border:1px solid var(--border-color);color:var(--text-primary);cursor:pointer;font-size:10px;padding:3px 8px;border-radius:3px;white-space:nowrap;">Заменить</button>
-              <button id="btn-replace-all" title="Заменить все" style="background:var(--accent-bg);border:1px solid var(--border-color);color:var(--text-primary);cursor:pointer;font-size:10px;padding:3px 8px;border-radius:3px;white-space:nowrap;">Все</button>
+              <input id="replace-input" type="text" data-i18n-placeholder="Заменить на..." placeholder="Заменить на..." style="flex:1;background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-primary);padding:3px 6px;border-radius:3px;font-size:12px;outline:none;" />
+              <button id="btn-replace-one" data-i18n-title="Заменить" title="Заменить" style="background:var(--accent-bg);border:1px solid var(--border-color);color:var(--text-primary);cursor:pointer;font-size:10px;padding:3px 8px;border-radius:3px;white-space:nowrap;" data-i18n="Заменить">Заменить</button>
+              <button id="btn-replace-all" data-i18n-title="Заменить все" title="Заменить все" style="background:var(--accent-bg);border:1px solid var(--border-color);color:var(--text-primary);cursor:pointer;font-size:10px;padding:3px 8px;border-radius:3px;white-space:nowrap;" data-i18n="Все">Все</button>
             </div>
             <div id="replace-count" style="font-size:10px;color:var(--text-muted);margin-top:3px;"></div>
           </div>
+          <!-- v0.5.11: меню фильтра показа блоков (по дате выполнения и аргументам) -->
+          <div id="filter-panel" style="display:none;position:absolute;top:28px;left:0;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:4px;padding:8px;z-index:200;flex-direction:column;gap:6px;min-width:320px;max-width:360px;box-shadow:0 4px 12px var(--shadow);color:var(--text-secondary);font-size:11px;">
+            <!-- v0.6.1: заголовок секции показа/скрытия блоков -->
+            <div style="color:var(--text-muted);font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;" data-i18n="Блоки в схеме">Блоки в схеме</div>
+            <!-- v0.5.12: режим фильтра — переключатель (как «Граф/Канбан» в шапке);
+                 v0.6.1: чекбокс включает/отключает скрытие-показ блоков по условиям -->
+            <div id="filter-mode-row" style="display:flex;gap:6px;align-items:center;">
+              <input type="checkbox" id="filter-rules-enabled" checked title="Скрывать/показывать блоки по условиям. Отключите, если фильтр должен только отображать значения аргументов" style="cursor:pointer;width:auto;margin:0;flex-shrink:0;" />
+              <span class="switcher-label active" data-mode="show" data-i18n-title="На схеме остаются только блоки, подпадающие под условия (совпадения)" title="На схеме остаются только блоки, подпадающие под условия (совпадения)" data-i18n="Показывать">Показывать</span>
+              <div class="toggle-switch" id="filter-mode-switch" title="Переключить режим фильтра">
+                <div class="toggle-thumb"></div>
+              </div>
+              <span class="switcher-label" data-mode="hide" data-i18n-title="Блоки, подпадающие под условия (совпадения), скрываются (призраки)" title="Блоки, подпадающие под условия (совпадения), скрываются (призраки)" data-i18n="Скрывать">Скрывать</span>
+            </div>
+            <!-- v0.6.1: отображение значения аргумента текстом над блоками
+                 (не скрывает блоки; работает вместе с условиями или без них) -->
+            <div id="filter-arg-display-block" style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border-color);padding-top:5px;">
+              <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="filter-arg-display-cb" title="Показывать значение выбранного аргумента текстом над каждым блоком" style="cursor:pointer;width:auto;margin:0;" />
+                Отображать значения аргумента в схеме
+              </label>
+              <div id="filter-arg-display-row" style="display:none;align-items:center;gap:5px;padding-left:20px;">
+                <span style="color:var(--text-muted);white-space:nowrap;" data-i18n="Аргумент:">Аргумент:</span>
+                <select id="filter-arg-display-select" style="flex:1;min-width:0;background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border-color);border-radius:3px;font-size:11px;padding:2px 4px;cursor:pointer;"></select>
+              </div>
+            </div>
+            <div id="filter-rule1" class="filter-rule"></div>
+            <div id="filter-rule2" class="filter-rule"></div>
+            <div id="filter-combine-row" style="display:none;flex-direction:column;gap:2px;border-top:1px solid var(--border-color);padding-top:5px;">
+              <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="filter-combine" value="and" checked style="cursor:pointer;width:auto;margin:0;" /> <span data-i18n="Верно оба условия">Верно оба условия</span></label>
+              <label style="display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="radio" name="filter-combine" value="or" style="cursor:pointer;width:auto;margin:0;" /> <span data-i18n="Верно хотя бы одно из двух">Верно хотя бы одно из двух</span></label>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="filter-reset-btn" data-i18n-title="Выключить фильтр и вернуть все блоки" title="Выключить фильтр и вернуть все блоки" data-i18n="Сбросить фильтрацию" style="background:var(--accent-bg);border:1px solid var(--accent);color:var(--text-primary);cursor:pointer;font-size:12px;padding:5px 14px;border-radius:4px;white-space:nowrap;">Сбросить фильтрацию</button>
+              <span id="filter-count" style="margin-left:auto;font-size:10px;color:var(--text-muted);"></span>
+            </div>
+          </div>
         </div>
-        <button id="btn-add-subgraph" onclick="addSubgraph()">⊞ Сабграф</button>
-        <label title="Автоматически добавлять блоки в сабграф при перетаскивании" style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--text-muted);cursor:pointer;user-select:none;white-space:nowrap;">
-          <input type="checkbox" id="auto-subgraph-cb" style="cursor:pointer;width:auto;margin:0;" />
-          <span>авто</span>
-        </label>
-        <button id="btn-import-subgraph"
-          onclick="document.getElementById('import-subgraph-input').click()"
-          title="Вставить другую рабочую область"
-        >
-          📥 Из файла
-        </button>
+        <!-- v0.5.11: кнопки «Сабграф», «Из файла» и «авто» перенесены в
+             верхнюю левую панель блоков (#anp-tools-col с v0.5.12) -->
         <div
           style="
             width: 1px;
@@ -76,11 +135,11 @@
           "
         ></div>
         <div id="interface-switcher" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);">
-          <span class="switcher-label" data-mode="graph" onclick="switchInterface('graph')" style="cursor:pointer;">Граф</span>
+          <span class="switcher-label" data-mode="graph" onclick="switchInterface('graph')" style="cursor:pointer;" data-i18n="Граф">Граф</span>
           <div class="toggle-switch" onclick="switchInterface(state.interfaceMode === 'graph' ? 'kanban' : 'graph')">
             <div class="toggle-thumb" id="interface-toggle-thumb"></div>
           </div>
-          <span class="switcher-label" data-mode="kanban" onclick="switchInterface('kanban')" style="cursor:pointer;">Канбан</span>
+          <span class="switcher-label" data-mode="kanban" onclick="switchInterface('kanban')" style="cursor:pointer;" data-i18n="Канбан">Канбан</span>
         </div>
         <div
           style="
@@ -90,17 +149,8 @@
             margin: 0 4px;
           "
         ></div>
-        <div class="export-dropdown">
-          <button class="export-dropdown-btn" onclick="toggleExportDropdown(event)">📦 Экспорт ▾</button>
-          <div class="export-dropdown-menu" id="export-dropdown-menu">
-            <div class="edm-item" onclick="exportGraphSVG()">🖼️ Граф (SVG)</div>
-            <div class="edm-item" onclick="exportGraphPNG()">📷 Граф (PNG)</div>
-            <div class="edm-item" onclick="exportGanttPNG()">📊 Гант (PNG)</div>
-            <div class="edm-item" onclick="exportGanttSVG()">📊 Гант (SVG)</div>
-            <div class="edm-item" onclick="exportKanbanSVG()">📋 Канбан (SVG)</div>
-            <div class="edm-item" onclick="exportKanbanPNG()">📋 Канбан (PNG)</div>
-          </div>
-        </div>
+        <!-- v0.5.12: меню экспорта перенесено к кнопке «Открыть», кнопка —
+             значок «листок с загнутым углом и стрелкой вбок» без текста -->
         <div
           style="
             width: 1px;
@@ -110,7 +160,11 @@
           "
         ></div>
         <div id="tabs-container"></div>
-        <button id="theme-toggle" title="Переключить тему">🌙</button>
+        <!-- v0.6.5: на месте переключателя темы — общее меню настроек
+             приложения (тема, язык, нейросеть, настройки текущей схемы) -->
+        <button id="app-settings-btn" title="Настройки">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>
 
       <!-- MAIN -->
@@ -120,105 +174,79 @@
           <div id="left-panel-resize"></div>
           <div id="left-panel">
             <div id="chat-header">
-              <h3>AI Ассистент</h3>
+              <h3 data-i18n="AI Ассистент">AI Ассистент</h3>
               <div style="display:flex;gap:4px;">
-                <button id="btn-clear-chat" title="Очистить чат">🗑</button>
-                <button id="btn-ai-settings" title="Настройки подключения к нейросети">⚙</button>
+                <button id="btn-clear-chat" data-i18n-title="Очистить чат" title="Очистить чат">🗑</button>
+                <button id="btn-ai-settings" data-i18n-title="Настройки подключения к нейросети" title="Настройки подключения к нейросети">⚙</button>
               </div>
             </div>
             <div id="chat-messages"></div>
             <div id="chat-input-area">
-              <textarea id="chat-input" placeholder="Введите сообщение..." rows="1"></textarea>
-              <button id="chat-send-btn" title="Отправить">▶</button>
+              <textarea id="chat-input" data-i18n-placeholder="Введите сообщение..." placeholder="Введите сообщение..." rows="1"></textarea>
+              <button id="chat-send-btn" data-i18n-title="Отправить" title="Отправить">▶</button>
             </div>
           </div>
+          <!-- v0.6.5: кнопка панели — ребёнок wrapper'а (position:absolute;
+               left:100%): движется вместе с панелью при ресайзе и скрытии,
+               никакой ручной синхронизации координат. Кнопка всегда стоит на
+               кромке между левой панелью и рабочей областью, вверху. -->
+          <button id="left-panel-collapse-btn" onclick="toggleLeftPanel()" title="Свернуть/развернуть панель">◀</button>
         </div>
-        <button id="left-panel-collapse-btn" onclick="toggleLeftPanel()" title="Свернуть/развернуть панель">◀</button>
 
         <!-- GRAPH -->
         <div id="graph-area">
+          <!-- v0.6.4: общий стек левых верхних панелей — тулбар и дерево
+               сборки выстроены колонкой, дерево больше не наезжает на
+               кнопки; тулбар сворачивается в компактный ряд -->
+          <div id="graph-top-left-stack">
           <div id="add-node-area">
-            <table
-              style="
-                border-spacing: 2px;
-                font-size: 11px;
-                color: var(--text-secondary);
-                white-space: nowrap;
-              "
+            <button
+              id="asm-add-btn"
+              style="display: none"
+              onclick="addGmemToAssembly()"
+              data-i18n-title="Вставить файл схемы (*.gmem) или сборки (*.gmemas) в сборку"
+              title="Вставить файл схемы (*.gmem) или сборки (*.gmemas) в сборку"
             >
-              <tr>
-                <td
-                  style="
-                    text-align: right;
-                    vertical-align: middle;
-                    padding-right: 4px;
-                  "
+              ＋ <span data-i18n="＋ Добавить схему (*.gmem, *.gmemas) в сборку">Добавить схему (*.gmem, *.gmemas) в сборку</span>
+            </button>
+            <!-- v0.6.4: кнопка сворачивания тулбара (❮/❯) + компактный
+                 ряд из 4 кнопок в свёрнутом состоянии -->
+            <div id="anp-body-row">
+            <button id="anp-collapse-btn" onclick="toggleAddNodePanel()" data-i18n-title="Свернуть панель инструментов" title="Свернуть панель инструментов">❮</button>
+            <div id="anp-stack">
+            <div id="anp-frame">
+              <!-- v0.5.12: чекбоксы Ганта выровнены над соответствующими
+                   фигурами (слоты 32px как у кнопок), инструменты сабграфов
+                   перенесены вправо за вертикальную линию-разделитель -->
+              <div id="anp-main-group">
+              <div class="anp-row" id="anp-gantt-row">
+                <span
+                  class="anp-gantt-icon"
+                  data-i18n-title="Диаграмма Ганта: какие формы блоков включать в диаграмму Ганта по умолчанию (используется при создании блока)"
+                  title="Диаграмма Ганта: какие формы блоков включать в диаграмму Ганта по умолчанию (используется при создании блока)"
                 >
-                  "+" в Гант
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-rect"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-rnd"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-dia"
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-cir"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-sta"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-hex"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-                <td align="center">
-                  <input
-                    type="checkbox"
-                    id="gantt-def-par"
-                    checked
-                    title="Гант по умолчанию"
-                  />
-                </td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <rect x="1.5" y="2.5" width="9" height="3" rx="1" fill="currentColor" />
+                    <rect x="4.5" y="6.5" width="10" height="3" rx="1" fill="currentColor" opacity="0.85" />
+                    <rect x="2.5" y="10.5" width="7" height="3" rx="1" fill="currentColor" opacity="0.7" />
+                  </svg>
+                </span>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Прямоугольник" title="Гант по умолчанию: Прямоугольник"><input type="checkbox" id="gantt-def-rect" checked /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Скруглённый" title="Гант по умолчанию: Скруглённый"><input type="checkbox" id="gantt-def-rnd" checked /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Ромб" title="Гант по умолчанию: Ромб"><input type="checkbox" id="gantt-def-dia" /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Круг" title="Гант по умолчанию: Круг"><input type="checkbox" id="gantt-def-cir" checked /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Стадиум" title="Гант по умолчанию: Стадиум"><input type="checkbox" id="gantt-def-sta" checked /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Шестиугольник" title="Гант по умолчанию: Шестиугольник"><input type="checkbox" id="gantt-def-hex" checked /></label>
+                <label class="anp-cb-slot" data-i18n-title="Гант по умолчанию: Параллелограмм" title="Гант по умолчанию: Параллелограмм"><input type="checkbox" id="gantt-def-par" checked /></label>
+              </div>
+              <div class="anp-row" id="anp-shapes-row">
+                  <span class="anp-row-spacer" aria-hidden="true"></span>
                   <button
                     class="shape-btn"
+                    data-shape="rect"
                     onmousedown="startDragNewNode(event, 'rect')"
-                    title="Прямоугольник"
+                    data-i18n-title="Прямоугольник — нажмите и потяните на рабочую область"
+                    title="Прямоугольник — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <rect
@@ -241,12 +269,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="rnd"
                     onmousedown="startDragNewNode(event, 'rnd')"
-                    title="Скруглённый"
+                    data-i18n-title="Скруглённый — нажмите и потяните на рабочую область"
+                    title="Скруглённый — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <rect
@@ -271,12 +299,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="dia"
                     onmousedown="startDragNewNode(event, 'dia')"
-                    title="Ромб"
+                    data-i18n-title="Ромб — нажмите и потяните на рабочую область"
+                    title="Ромб — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <polygon
@@ -296,12 +324,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="cir"
                     onmousedown="startDragNewNode(event, 'cir')"
-                    title="Круг"
+                    data-i18n-title="Круг — нажмите и потяните на рабочую область"
+                    title="Круг — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <circle
@@ -323,12 +351,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="sta"
                     onmousedown="startDragNewNode(event, 'sta')"
-                    title="Стадиум"
+                    data-i18n-title="Стадиум — нажмите и потяните на рабочую область"
+                    title="Стадиум — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <rect
@@ -353,12 +381,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="hex"
                     onmousedown="startDragNewNode(event, 'hex')"
-                    title="Шестиугольник"
+                    data-i18n-title="Шестиугольник — нажмите и потяните на рабочую область"
+                    title="Шестиугольник — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <polygon
@@ -378,12 +406,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="par"
                     onmousedown="startDragNewNode(event, 'par')"
-                    title="Параллелограмм"
+                    data-i18n-title="Параллелограмм — нажмите и потяните на рабочую область"
+                    title="Параллелограмм — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <polygon
@@ -403,12 +431,12 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-                <td>
                   <button
                     class="shape-btn"
+                    data-shape="note"
                     onmousedown="startDragNewNode(event, 'note')"
-                    title="Заметка"
+                    data-i18n-title="Заметка — нажмите и потяните на рабочую область"
+                    title="Заметка — нажмите и потяните на рабочую область"
                   >
                     <svg viewBox="0 0 30 30">
                       <rect
@@ -433,9 +461,57 @@
                       </text>
                     </svg>
                   </button>
-                </td>
-              </tr>
-            </table>
+              </div>
+              </div>
+              <!-- v0.5.12: вертикальная линия-разделитель между блоками и
+                   инструментами сабграфов -->
+              <div id="anp-divider" aria-hidden="true"></div>
+              <div id="anp-tools-col">
+                <button
+                  id="btn-import-subgraph"
+                  onclick="document.getElementById('import-subgraph-input').click()"
+                  data-i18n-title="Вставить схему из файла в текущую схему как сабграф"
+                  title="Вставить схему из файла в текущую схему как сабграф"
+                >
+                  📥
+                </button>
+                <button
+                  id="btn-add-subgraph"
+                  onclick="addSubgraph()"
+                  disabled
+                  data-i18n-title="Объединить выделенные блоки в сабграф (нужно выделить два и более блоков)"
+                  title="Объединить выделенные блоки в сабграф (нужно выделить два и более блоков)"
+                >
+                  ⊞
+                </button>
+                <label
+                  class="anp-auto-label"
+                  data-i18n-title="Автоматически добавлять блоки в сабграф при перетаскивании"
+                  title="Автоматически добавлять блоки в сабграф при перетаскивании"
+                >
+                  <input type="checkbox" id="auto-subgraph-cb" />
+                  <span data-i18n="авто">авто</span>
+                </label>
+              </div>
+            </div>
+            <!-- v0.6.4: свёрнутый тулбар — 4 кнопки: блок последней
+                 использованной формы, заметка, вставка схемы из файла,
+                 объединить выделенные блоки в сабграф.
+                 v0.6.5: обёртка #anp-mini-wrap — кнопка раскрытия тулбара
+                 появляется под 4 кнопками при наведении курсора на них;
+                 сам ряд примагничен к кромке левой панели -->
+            <div id="anp-mini-wrap">
+              <div id="anp-mini-row">
+                <button id="anp-mini-block" onmousedown="startDragNewNode(event, lastToolbarShape())" data-i18n-title="Новый блок — форма последнего созданного блока" title="Новый блок — форма последнего созданного блока">＋</button>
+                <button id="anp-mini-note" onmousedown="startDragNewNode(event, 'note')" data-i18n-title="Новая заметка" title="Новая заметка">A</button>
+                <button id="anp-mini-import" onclick="document.getElementById('import-subgraph-input').click()" data-i18n-title="Вставить схему из файла в текущую схему как сабграф" title="Вставить схему из файла в текущую схему как сабграф">📥</button>
+                <button id="anp-mini-subgraph" onclick="addSubgraph()" disabled data-i18n-title="Объединить выделенные блоки в сабграф (нужно выделить два и более блоков)" title="Объединить выделенные блоки в сабграф (нужно выделить два и более блоков)">⊞</button>
+              </div>
+              <button id="anp-mini-expand" onclick="toggleAddNodePanel()" data-i18n-title="Развернуть панель инструментов" title="Развернуть панель инструментов">❯</button>
+            </div>
+            <div id="anp-hint-plate" data-i18n="Выберите форму блока и потяните его на рабочую область">
+              Выберите форму блока и потяните его на рабочую область
+            </div>
             <input
               type="file"
               id="import-subgraph-input"
@@ -443,12 +519,17 @@
               style="display: none"
               onchange="importSubgraphFile(event)"
             />
+            </div><!-- /anp-stack -->
+            </div><!-- /anp-body-row -->
           </div>
+          <div id="asm-tree-panel" data-i18n-title="Дерево вложенных схем и сборок" title="Дерево вложенных схем и сборок"></div>
+          </div><!-- /graph-top-left-stack -->
           <div id="selection-info"></div>
           <div id="instructions-panel" class="instruction-collapsed">
             <button
               id="btn-instruction-toggle"
               onclick="toggleInstructions()"
+              data-i18n-title="Справка"
               title="Справка"
             >
               i
@@ -532,13 +613,14 @@
             </div>
           </div>
           <div id="zoom-controls">
-            <button onclick="zoomGraph(1.2)" title="Увеличить">+</button>
+            <button onclick="zoomGraph(1.2)" data-i18n-title="Увеличить" title="Увеличить">+</button>
             <span id="zoom-level">100%</span>
-            <button onclick="zoomGraph(0.8)" title="Уменьшить">−</button>
-            <button onclick="resetZoom()" title="Сброс">⟲</button>
+            <button onclick="zoomGraph(0.8)" data-i18n-title="Уменьшить" title="Уменьшить">−</button>
+            <button onclick="resetZoom()" data-i18n-title="Сброс" title="Сброс">⟲</button>
             <button
               id="btn-grid-snap"
               onclick="toggleGridSnap()"
+              data-i18n-title="Привязка к сетке"
               title="Привязка к сетке"
               style="color: var(--accent); border-color: var(--accent)"
             >
@@ -547,6 +629,7 @@
             <button
               id="btn-magnetic"
               onclick="toggleMagneticAlign()"
+              data-i18n-title="Магнитное выравнивание"
               title="Магнитное выравнивание"
               style="color: var(--accent); border-color: var(--accent)"
             >
@@ -678,11 +761,14 @@
             </defs>
             <g id="graph-viewport">
               <g id="subgraphs-layer"></g>
+              <g id="frame-bodies-layer"></g>
               <g id="edges-layer"></g>
               <g id="nodes-layer"></g>
               <g id="edge-controls-layer"></g>
               <g id="ghost-layer"></g>
               <g id="snap-guides-layer"></g>
+              <!-- v0.5.13: слой движка раскладки (пиктограммы привязки, точки, отладка) -->
+              <g id="layout-layer"></g>
             </g>
           </svg>
         </div>
@@ -691,34 +777,51 @@
         <div id="right-panel-wrapper">
           <div id="right-panel-resize"></div>
           <div id="right-panel">
-          <h3>Свойства</h3>
+          <h3 data-i18n="Свойства">Свойства</h3>
           <div
             id="panel-no-selection"
             class="panel-section"
             style="color: var(--text-muted); font-size: 12px"
+            data-i18n="Выберите элемент для редактирования"
           >
             Выберите элемент для редактирования
           </div>
+          <div id="panel-asm-props" style="display: none"></div>
           <div id="panel-node-props" style="display: none">
+            <!-- v0.6.5: сворачиваемый раздел (серый стиль заголовка — «свойства блоков») -->
+            <div class="rp-collapse-header rp-h-gray" data-rp="node"><span class="rp-tri">▼</span><span class="rp-h-text" data-i18n="Свойства блока">Свойства блока</span></div>
+            <div class="rp-body">
             <div class="panel-section">
-              <label>Название</label>
+              <label data-i18n="Название">Название</label>
               <input
                 id="prop-name"
                 type="text"
                 oninput="updatePropName(this.value)"
               />
             </div>
+            <div class="panel-section" id="prop-copylink-section">
+              <label data-i18n="Диплинк на блок">Диплинк на блок</label>
+              <button
+                id="prop-copy-link-btn"
+                class="panel-toggle-btn"
+                onclick="copyBlockDeeplink()"
+                data-i18n-title="Скопировать vplanner:// ссылку на этот блок. По ссылке откроется схема с ярким выделением блока."
+                title="Скопировать vplanner:// ссылку на этот блок. По ссылке откроется схема с ярким выделением блока."
+              >
+                <span data-i18n="🔗 Копировать ссылку на блок">🔗 Копировать ссылку на блок</span>
+              </button>
+            </div>
             <div class="panel-section">
-              <label>Форма</label>
+              <label data-i18n="Форма">Форма</label>
               <select id="prop-shape" onchange="updatePropShape(this.value)">
-                <option value="rect">Прямоугольник</option>
-                <option value="rnd">Скруглённый</option>
-                <option value="dia">Ромб</option>
-                <option value="cir">Круг</option>
-                <option value="sta">Стадиум</option>
-                <option value="hex">Шестиугольник</option>
-                <option value="par">Параллелограмм</option>
-                <option value="note">Заметка</option>
+                <option value="rect" data-i18n="Прямоугольник">Прямоугольник</option>
+                <option value="rnd" data-i18n="Скруглённый">Скруглённый</option>
+                <option value="dia" data-i18n="Ромб">Ромб</option>
+                <option value="cir" data-i18n="Круг">Круг</option>
+                <option value="sta" data-i18n="Стадиум">Стадиум</option>
+                <option value="hex" data-i18n="Шестиугольник">Шестиугольник</option>
+                <option value="par" data-i18n="Параллелограмм">Параллелограмм</option>
+                <option value="note" data-i18n="Заметка">Заметка</option>
               </select>
             </div>
             <div class="panel-section">
@@ -729,59 +832,66 @@
                   gap: 6px;
                   margin-bottom: 8px;
                 "
-                >Линия Ганта
+                >
+                  <span data-i18n="Линия Ганта">Линия Ганта</span>
                 <input
                   type="checkbox"
                   id="prop-in-gantt"
                   onchange="updatePropInGantt(this.checked)"
+                  data-i18n-title="Отображать в диаграмме Ганта"
                   title="Отображать в диаграмме Ганта"
                   style="width: 14px; height: 14px; cursor: pointer"
               /></label>
-              <div class="highlight-colors" id="prop-gantt-colors"></div>
-            </div>
-            <div id="color-sync-row" style="display:flex;align-items:center;justify-content:center;position:relative;height:0;z-index:5;">
-              <button id="color-sync-btn" onclick="toggleColorSync()" title="Синхронизация цветов Ганта и блока" style="position:relative;top:-1px;background:var(--accent-bg);color:var(--text-primary);border:1px solid var(--accent);border-radius:10px;padding:1px 10px;cursor:pointer;font-size:10px;display:flex;align-items:center;gap:3px;z-index:6;">
-                <span id="color-sync-icon">🔗</span> Синхр.
-              </button>
+              <!-- v0.5.7: one color for the block AND its Gantt bar — the
+                   separate Gantt color picker and the sync button are gone -->
             </div>
             <div class="panel-section">
-              <label>Выделение цветом</label>
+              <label data-i18n="Выделение цветом">Выделение цветом</label>
               <div class="highlight-colors" id="highlight-colors"></div>
             </div>
             <div class="panel-section" id="prop-overdue-section">
-              <label>Просроченность</label>
+              <label data-i18n="Просроченность">Просроченность</label>
               <button id="prop-track-overdue-btn" class="panel-toggle-btn" onclick="togglePropOverdue()" title="Отслеживание просроченности: если дата окончания задачи прошла, текст в блоке выделяется красным, а в канбан на карточке появляется красный &quot;!&quot;. В режиме условных единиц времени (у.е.) отключается.">⏰ Не отслеживается</button>
             </div>
             <div class="panel-section">
-              <label>Примечание</label>
+              <label data-i18n="Примечание">Примечание</label>
               <textarea
                 id="prop-note"
                 oninput="updatePropNote(this.value)"
               ></textarea>
             </div>
             <div class="panel-section">
-              <label>Задачи (To-Do)</label>
+              <label data-i18n="Задачи (To-Do)">Задачи (To-Do)</label>
               <div id="prop-todo-list"></div>
               <button class="add-todo-btn" onclick="addTodoToSelected()">
-                + Добавить задачу
+                <span data-i18n="+ Добавить задачу">+ Добавить задачу</span>
               </button>
             </div>
+            <!-- v0.5.11: значения аргументов схемы/сборки у выбранного блока -->
+            <div class="panel-section" id="prop-args-section">
+              <label data-i18n-title="Аргументы схемы/сборки и их значения у этого блока. Используются фильтром показа блоков (воронка у поиска)" title="Аргументы схемы/сборки и их значения у этого блока. Используются фильтром показа блоков (воронка у поиска)" data-i18n="Аргументы">Аргументы</label>
+              <div id="prop-args-list"></div>
+            </div>
             <div class="panel-section" id="prop-attachments-section" style="display: none">
-              <label>Вложения</label>
+              <label data-i18n="Вложения">Вложения</label>
               <div id="prop-attachments-list" style="max-height: 200px; overflow-y: auto"></div>
               <button
                 class="add-attachment-btn"
                 id="btn-add-attachment-panel"
                 onclick="openAttachmentModalFromPanel()"
+                data-i18n-title="Добавить ссылку на локальный файл"
                 title="Добавить ссылку на локальный файл"
               >
-                📎 Добавить вложение
+                📎 <span data-i18n="Добавить вложение">Добавить вложение</span>
               </button>
             </div>
+            </div><!-- /rp-body -->
           </div>
           <div id="panel-edge-props" style="display: none">
+            <div class="rp-collapse-header rp-h-gray" data-rp="edge"><span class="rp-tri">▼</span><span class="rp-h-text" data-i18n="Свойства связи">Свойства связи</span></div>
+            <div class="rp-body">
             <div class="panel-section">
-              <label>Примечание связи (двойной клик на связи)</label>
+              <label data-i18n="Примечание связи (двойной клик на связи)">Примечание связи (двойной клик на связи)</label>
               <input
                 id="edge-label-input"
                 type="text"
@@ -789,27 +899,30 @@
               />
             </div>
             <div class="panel-section">
-              <label>Стрелка (начало)</label>
+              <label data-i18n="Стрелка (начало)">Стрелка (начало)</label>
               <select id="edge-arrow-start" onchange="updateEdgeArrows()">
-                <option value="none">Нет</option>
-                <option value="arrow">Стрелка</option>
+                <option value="none" data-i18n="Нет">Нет</option>
+                <option value="arrow" data-i18n="Стрелка">Стрелка</option>
               </select>
             </div>
             <div class="panel-section">
-              <label>Стрелка (конец)</label>
+              <label data-i18n="Стрелка (конец)">Стрелка (конец)</label>
               <select id="edge-arrow-end" onchange="updateEdgeArrows()">
-                <option value="none">Нет</option>
-                <option value="arrow">Стрелка</option>
+                <option value="none" data-i18n="Нет">Нет</option>
+                <option value="arrow" data-i18n="Стрелка">Стрелка</option>
               </select>
             </div>
             <div class="panel-section">
-              <label>Заморозка (Гант)</label>
+              <label data-i18n="Заморозка (Гант)">Заморозка (Гант)</label>
               <button id="edge-freeze-btn" class="panel-toggle-btn" onclick="toggleEdgeFreeze()" title="Заморозить зависимую задачу: её строка в диаграмме Ганта двигается вместе с задачей-источником (по времени и при переносе строк). В файле сохранения хранится как необязательный флаг freeze у связи.">❄ Не заморожена</button>
             </div>
+            </div><!-- /rp-body -->
           </div>
           <div id="panel-subgraph-props" style="display: none">
+            <div class="rp-collapse-header rp-h-gray" data-rp="subgraph"><span class="rp-tri">▼</span><span class="rp-h-text" data-i18n="Свойства сабграфа">Свойства сабграфа</span></div>
+            <div class="rp-body">
             <div class="panel-section">
-              <label>Название сабграфа</label>
+              <label data-i18n="Название сабграфа">Название сабграфа</label>
               <input
                 id="subgraph-name"
                 type="text"
@@ -817,69 +930,82 @@
               />
             </div>
             <div class="panel-section">
-              <label>Линия Ганта (перекрывает)</label>
+              <label data-i18n="Линия Ганта (перекрывает)">Линия Ганта (перекрывает)</label>
               <div class="highlight-colors" id="subgraph-gantt-colors"></div>
             </div>
             <div class="panel-section">
-              <label>Ноды в сабграфе</label>
+              <label data-i18n="Ноды в сабграфе">Ноды в сабграфе</label>
               <div
                 id="subgraph-nodes-list"
                 style="font-size: 11px; color: var(--text-secondary)"
               ></div>
             </div>
             <div class="panel-section">
-              <label>Выделение цветом</label>
+              <label data-i18n="Выделение цветом">Выделение цветом</label>
               <div
                 class="highlight-colors"
                 id="subgraph-highlight-colors"
               ></div>
             </div>
+            </div><!-- /rp-body -->
           </div>
           <div id="panel-ws-props" style="display: none">
-            <div class="panel-section">
-              <label>Настройки рабочего пространства</label>
+            <div class="rp-collapse-header rp-h-blue" data-rp="ws"><span class="rp-tri">▼</span><span class="rp-h-text" data-i18n="Настройки рабочего пространства">Настройки рабочего пространства</span></div>
+            <div class="rp-body">
+            <!-- v0.5.11: аргументы схемы/сборки (для фильтрации показа блоков) -->
+            <div class="panel-section" id="panel-args-section">
+              <label data-i18n-title="Аргументы, доступные всем блокам схемы/сборки. Значения выбираются в свойствах блока, фильтр (воронка у поиска) скрывает/показывает блоки по условиям" title="Аргументы, доступные всем блокам схемы/сборки. Значения выбираются в свойствах блока, фильтр (воронка у поиска) скрывает/показывает блоки по условиям" data-i18n="Аргументы">Аргументы</label>
+              <div id="args-manager-list" class="args-manager-list" style="max-height:300px;overflow-y:auto;"></div>
             </div>
+            </div><!-- /rp-body -->
           </div>
-          <div class="panel-section" style="margin-top: auto">
-            <h3 style="border: none; padding: 0 0 6px">
-              Управление выделениями
-            </h3>
-            <div id="highlight-manager"></div>
+          <!-- v0.6.5: единый механизм сворачивания разделов правого меню
+               (треугольник ▼/▶ на линии-разделителе, состояние — vpStorage) -->
+          <div id="highlight-section" style="margin-top: auto">
+            <div class="rp-collapse-header rp-h-blue" data-rp="highlights"><span class="rp-tri">▼</span><span class="rp-h-text" data-i18n="Управление выделениями">Управление выделениями</span></div>
+            <div class="rp-body" style="padding: 0 10px 8px">
+              <div id="highlight-manager"></div>
+            </div>
           </div>
           <div id="global-todos-section">
-            <div id="global-todos-header" onclick="toggleGlobalTodos()">
-              <span>📋 Невыполненные задачи</span>
-              <span id="global-todos-toggle">▼</span>
+            <div id="global-todos-header" class="rp-collapse-header rp-h-blue" data-rp="todos">
+              <span class="rp-tri" id="global-todos-toggle">▼</span>
+              <span class="rp-h-text" data-i18n="📋 Невыполненные задачи">📋 Невыполненные задачи</span>
             </div>
-            <div id="global-todos-list"></div>
+            <div class="rp-body" id="global-todos-body">
+              <div id="global-todos-list"></div>
+            </div>
           </div>
           </div>
+          <!-- v0.6.5: кнопка панели — ребёнок wrapper'а (position:absolute;
+               right:100%): движется вместе с панелью без ручной синхронизации -->
+          <button id="right-panel-collapse-btn" onclick="toggleRightPanel()" title="Свернуть/развернуть панель">▶</button>
         </div>
-        <button id="right-panel-collapse-btn" onclick="toggleRightPanel()" title="Свернуть/развернуть панель">▶</button>
       </div>
 
       <!-- GANTT PANEL -->
       <div id="gantt-panel" style="height: 280px">
         <div id="gantt-resize"></div>
-        <button id="gantt-toggle">▼ Диаграмма Ганта ▼</button>
+        <button id="gantt-toggle" data-i18n-title="Диаграммы Ганта (показать/скрыть)" title="Диаграммы Ганта (показать/скрыть)" data-i18n="▼ Диаграммы Ганта ▼">▼ Диаграммы Ганта ▼</button>
         <div id="gantt-content">
           <div id="gantt-header">
-            <button id="gantt-mode-btn" onclick="toggleGanttTimeMode()" title="Переключение оси времени: календарные даты или условные единицы времени (у.е.) — для алгоритмов, где важна только последовательность и условные длительности">📅 Даты</button>
-            <label id="gantt-start-label">Начало:</label>
+            <button id="gantt-mode-btn" onclick="toggleGanttTimeMode()" data-i18n-title="Переключение оси времени: календарные даты или условные единицы времени (у.е.) — для алгоритмов, где важна только последовательность и условные длительности" title="Переключение оси времени: календарные даты или условные единицы времени (у.е.) — для алгоритмов, где важна только последовательность и условные длительности">📅 Даты</button>
+            <label id="gantt-start-label" data-i18n="Начало:">Начало:</label>
             <input id="gantt-start" type="date" />
-            <label id="gantt-end-label">Конец:</label>
+            <label id="gantt-end-label" data-i18n="Конец:">Конец:</label>
             <input id="gantt-end" type="date" />
             <button onclick="ganttZoom(1.2)">🔍+</button>
             <button onclick="ganttZoom(0.8)">🔍−</button>
-            <button onclick="ganttFit()">По ширине</button>
+            <button onclick="ganttFit()" data-i18n="По ширине">По ширине</button>
             <div style="flex: 1"></div>
             <button
               id="gantt-bookmark-btn"
               onclick="addGanttBookmark()"
+              data-i18n-title="Добавить закладку (веху)"
               title="Добавить закладку (веху)"
               style="display: flex; align-items: center; gap: 4px"
             >
-              <span style="font-size: 12px">📌</span> Закладка
+              <span style="font-size: 12px">📌</span> <span data-i18n="Закладка">Закладка</span>
             </button>
           </div>
           <div id="gantt-body">
@@ -903,10 +1029,10 @@
       <div class="note-popup-body"></div>
       <div style="display: flex; gap: 4px; margin-top: 6px">
         <button class="note-popup-edit" onclick="editNoteFromPopup()">
-          ✎ Редактировать
+          <span data-i18n="✎ Редактировать">✎ Редактировать</span>
         </button>
         <button class="note-popup-add-todo" onclick="addTodoFromPopup()">
-          + Задача
+          <span data-i18n="+ Задача">+ Задача</span>
         </button>
       </div>
     </div>
@@ -918,7 +1044,7 @@
     <div id="json-editor-overlay">
       <div id="json-editor-modal">
         <div class="je-header">
-          <h3>JSON Редактор</h3>
+          <h3 data-i18n="JSON Редактор">JSON Редактор</h3>
           <select id="je-snapshot-select"></select>
         </div>
         <div class="je-body">
@@ -932,9 +1058,9 @@
         </div>
         <div class="je-footer">
           <span id="json-editor-error"></span>
-          <button class="je-btn-restore" id="je-restore-btn" style="display:none;">Восстановить версию</button>
-          <button class="je-btn-secondary" id="je-cancel-btn">Отмена</button>
-          <button class="je-btn-primary" id="je-apply-btn">Применить</button>
+          <button class="je-btn-restore" id="je-restore-btn" style="display:none;" data-i18n="Восстановить версию">Восстановить версию</button>
+          <button class="je-btn-secondary" id="je-cancel-btn" data-i18n="Отмена">Отмена</button>
+          <button class="je-btn-primary" id="je-apply-btn" data-i18n="Применить">Применить</button>
         </div>
       </div>
     </div>
@@ -942,42 +1068,114 @@
     <!-- AI SETTINGS MODAL -->
     <div id="ai-settings-overlay">
       <div id="ai-settings-modal">
-        <h3>Настройки подключения к нейросети</h3>
+        <h3 data-i18n="Настройки подключения к нейросети">Настройки подключения к нейросети</h3>
         <div class="ai-settings-field">
-          <label>Адрес сервера (API Base URL)</label>
+          <label data-i18n="Адрес сервера (API Base URL)">Адрес сервера (API Base URL)</label>
           <input id="ai-api-url" type="text" placeholder="http://localhost:1234/v1" />
         </div>
         <div class="ai-settings-field">
-          <label>API Ключ (опционально)</label>
+          <label data-i18n="API Ключ (опционально)">API Ключ (опционально)</label>
           <input id="ai-api-key" type="password" placeholder="sk-..." />
         </div>
         <div class="ai-settings-field">
-          <button id="ai-fetch-models-btn" class="ai-settings-btn-primary" style="width:auto;padding:6px 16px;border-radius:4px;cursor:pointer;font-size:12px;">Загрузить список моделей</button>
+          <button id="ai-fetch-models-btn" class="ai-settings-btn-primary" style="width:auto;padding:6px 16px;border-radius:4px;cursor:pointer;font-size:12px;" data-i18n="Загрузить список моделей">Загрузить список моделей</button>
           <div id="ai-fetch-status" class="ai-settings-status"></div>
         </div>
         <div class="ai-settings-field">
-          <label>Основная модель (чат)</label>
-          <select id="ai-model-chat"><option value="">-- выберите модель --</option></select>
+          <label data-i18n="Основная модель (чат)">Основная модель (чат)</label>
+          <select id="ai-model-chat"><option value="" data-i18n="-- выберите модель --">-- выберите модель --</option></select>
         </div>
         <div class="ai-settings-field">
-          <label>Embedding модель (для будущих функций)</label>
-          <select id="ai-model-embed"><option value="">-- выберите модель --</option></select>
+          <label data-i18n="Embedding модель (векторный поиск по блокам, вектора в файле сохранения)">Embedding модель (векторный поиск по блокам, вектора в файле сохранения)</label>
+          <select id="ai-model-embed"><option value="" data-i18n="-- выберите модель --">-- выберите модель --</option></select>
         </div>
         <div class="ai-settings-actions">
-          <button class="ai-settings-btn-secondary" id="ai-settings-cancel">Закрыть</button>
-          <button class="ai-settings-btn-primary" id="ai-settings-save">Сохранить</button>
+          <button class="ai-settings-btn-secondary" id="ai-settings-cancel" data-i18n="Закрыть">Закрыть</button>
+          <button class="ai-settings-btn-primary" id="ai-settings-save" data-i18n="Сохранить">Сохранить</button>
         </div>
       </div>
     </div>
 
-    <!-- RAW RESPONSE VIEWER MODAL -->
+    <!-- v0.6.5: APP SETTINGS MODAL — общее меню настроек приложения -->
+    <div id="app-settings-overlay">
+      <div id="app-settings-modal">
+        <h3 data-i18n="Настройки">Настройки</h3>
+        <div class="as-section">
+          <div class="as-section-title" data-i18n="Общие">Общие</div>
+          <div class="as-field">
+            <label data-i18n="Язык интерфейса">Язык интерфейса</label>
+            <select id="as-lang">
+              <option value="auto" data-i18n="По системному языку">По системному языку</option>
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="as-field">
+            <label data-i18n="Тема">Тема</label>
+            <select id="as-theme">
+              <option value="light" data-i18n="Светлая">Светлая</option>
+              <option value="dark" data-i18n="Тёмная">Тёмная</option>
+            </select>
+          </div>
+          <div class="as-field">
+            <button id="as-open-ai-settings" class="panel-toggle-btn" data-i18n-title="Настройки подключения к нейросети" title="Настройки подключения к нейросети" data-i18n="Настройки подключения к нейросети...">⚙ Настройки подключения к нейросети...</button>
+          </div>
+        </div>
+        <div class="as-section">
+          <div class="as-section-title" data-i18n="Текущая схема">Текущая схема</div>
+          <div class="as-field">
+            <label data-i18n="Ось времени">Ось времени</label>
+            <select id="as-time-mode">
+              <option value="dates" data-i18n="Календарные даты">Календарные даты</option>
+              <option value="units" data-i18n="Условные единицы времени (у.е.)">Условные единицы времени (у.е.)</option>
+            </select>
+          </div>
+          <div class="as-field" id="as-gantt-start-field">
+            <label data-i18n="Начальное время Ганта (дата начала оси)">Начальное время Ганта (дата начала оси)</label>
+            <input id="as-gantt-start" type="date" />
+          </div>
+          <div class="as-field">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--text-primary);">
+              <input type="checkbox" id="as-weekends-on" style="width:auto;margin:0;cursor:pointer;" />
+              <span data-i18n="Учитывать выходные дни">Учитывать выходные дни</span>
+            </label>
+            <div id="as-weekend-days" class="as-weekend-days">
+              <label><input type="checkbox" class="as-wd-cb" value="1" /><span data-i18n="Пн">Пн</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="2" /><span data-i18n="Вт">Вт</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="3" /><span data-i18n="Ср">Ср</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="4" /><span data-i18n="Чт">Чт</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="5" /><span data-i18n="Пт">Пт</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="6" /><span data-i18n="Сб">Сб</span></label>
+              <label><input type="checkbox" class="as-wd-cb" value="0" /><span data-i18n="Вс">Вс</span></label>
+            </div>
+          </div>
+          <div class="as-field">
+            <label data-i18n="Начальный день недели">Начальный день недели</label>
+            <select id="as-week-start">
+              <option value="1" data-i18n="Понедельник">Понедельник</option>
+              <option value="0" data-i18n="Воскресенье">Воскресенье</option>
+            </select>
+          </div>
+          <div class="as-hint" data-i18n="Настройки схемы сохраняются в файле схемы (*.gmem / *.gmemas)">Настройки схемы сохраняются в файле схемы (*.gmem / *.gmemas)</div>
+        </div>
+        <div class="as-actions">
+          <button id="as-close" class="ai-settings-btn-secondary" data-i18n="Закрыть">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAW RESPONSE VIEWER MODAL (сырой вывод нейросети) -->
     <div id="raw-response-overlay" tabindex="-1">
       <div id="raw-response-modal">
         <div class="raw-header">
-          <h3>Сырой ответ нейросети</h3>
-          <button class="raw-close-btn" id="raw-response-close">✕</button>
+          <h3 data-i18n="Сырой вывод нейросети">Сырой вывод нейросети</h3>
+          <div class="raw-header-actions">
+            <button class="raw-copy-btn" id="raw-response-copy" data-i18n-title="Скопировать всё в буфер обмена" title="Скопировать всё в буфер обмена" data-i18n="⧉ Копировать">⧉ Копировать</button>
+            <button class="raw-close-btn" id="raw-response-close">✕</button>
+          </div>
         </div>
-        <textarea id="raw-response-text" readonly></textarea>
+        <div class="raw-tabs" id="raw-response-tabs"></div>
+        <div id="raw-response-content"></div>
       </div>
     </div>
 
@@ -987,18 +1185,84 @@
     <!-- DROP ZONE MODAL -->
     <div id="drop-zone-modal">
       <div class="dz-modal-box">
-        <h3>📂 Импорт JSON файла</h3>
+        <h3 data-i18n="📂 Импорт файла схемы / сборки">📂 Импорт файла схемы / сборки</h3>
+        <div id="dz-file-name" class="dz-file-name"></div>
         <div class="dz-btns">
-          <button class="dz-btn-open" id="dz-btn-open">Открыть как новое рабочее пространство</button>
-          <button class="dz-btn-subgraph" id="dz-btn-subgraph">Добавить как сабграф</button>
-          <button class="dz-btn-cancel" id="dz-btn-cancel">Отмена</button>
+          <button class="dz-btn-open" id="dz-btn-open" data-i18n="Открыть как новое рабочее пространство">Открыть как новое рабочее пространство</button>
+          <button class="dz-btn-subgraph" id="dz-btn-subgraph" data-i18n="Добавить как сабграф">Добавить как сабграф</button>
+          <button class="dz-btn-asm-current" id="dz-btn-asm-current" style="display:none;" data-i18n="Вставить в текущую сборку">Вставить в текущую сборку</button>
+          <button class="dz-btn-asm-new" id="dz-btn-asm-new" style="display:none;" data-i18n="Вставить в новую сборку">Вставить в новую сборку</button>
+          <button class="dz-btn-cancel" id="dz-btn-cancel" data-i18n="Отмена">Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STARTUP DIALOG (file-oriented start) -->
+    <div id="startup-overlay">
+      <div id="startup-modal">
+        <h3 data-i18n="Визуальный Планировщик — открытие схемы">Визуальный Планировщик — открытие схемы</h3>
+        <div class="startup-subtitle" data-i18n="Выберите файл из списка недавних (клик — выделить, кнопка «Открыть» внизу или двойной клик — открыть), откройте другой файл с диска или создайте новую схему / сборку.">
+          Выберите файл из списка недавних (клик — выделить, кнопка
+          «Открыть» внизу или двойной клик — открыть), откройте другой файл
+          с диска или создайте новую схему / сборку.
+        </div>
+        <div id="startup-recent-wrap">
+          <table id="startup-recent-table">
+            <thead>
+              <tr>
+                <th data-i18n="Название">Название</th>
+                <th data-i18n="Путь">Путь</th>
+                <th data-i18n="Создан">Создан</th>
+                <th data-i18n="Изменён">Изменён</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="startup-recent-body"></tbody>
+          </table>
+          <div id="startup-recent-empty" data-i18n="Список недавних файлов пуст">Список недавних файлов пуст</div>
+        </div>
+        <div class="startup-actions">
+          <div class="startup-actions-left">
+            <button id="startup-btn-open" class="startup-btn-secondary" data-i18n="Обзор...">Обзор...</button>
+            <button id="startup-btn-open-selected" class="startup-btn-secondary" disabled data-i18n-title="Открыть выбранный файл" title="Открыть выбранный файл" data-i18n="Открыть">Открыть</button>
+          </div>
+          <div class="startup-actions-right">
+            <button id="startup-btn-create" class="startup-btn-secondary" data-i18n="Создать схему">Создать схему</button>
+            <button id="startup-btn-create-asm" class="startup-btn-secondary" data-i18n="Создать сборку">Создать сборку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOSE WARNING (unsaved changes) - in-app modal instead of the
+         native Chromium confirm() dialog that steals keyboard focus
+         and does not return it to the page after closing -->
+    <div id="closewarn-overlay">
+      <div id="closewarn-modal">
+        <h3 id="closewarn-title" data-i18n="Несохранённые изменения">Несохранённые изменения</h3>
+        <div id="closewarn-text"></div>
+        <div class="closewarn-actions">
+          <button id="closewarn-cancel" class="startup-btn-secondary" data-i18n="Отмена">Отмена</button>
+          <button id="closewarn-quit" class="closewarn-btn-danger" data-i18n="Выйти без сохранения">Выйти без сохранения</button>
         </div>
       </div>
     </div>
 
     <div id="toast-container"></div>
 
+    <script src="i18n.js"></script>
+    <script src="ai-prompt.js"></script>
     <script src="app.js"></script>
+
+    <!-- v0.5.13: движок паттерновой раскладки (после app.js — использует его
+         глобальные функции ws/getNodeBounds/renderGraph и т.д.) -->
+    <script src="layout-engine.js"></script>
+
+    <!-- v0.6.0b: MCP-инструменты нейросети и zip+SQLite формат сохранения -->
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/sql-wasm.js"></script>
+    <script src="mcp-tools.js"></script>
+    <script src="save-format.js"></script>
 
     <script src="electron-integration.js"></script>
 

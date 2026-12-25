@@ -1,7 +1,7 @@
 {
   "name": "visual-planner",
   "productName": "Visual Planner",
-  "version": "0.5.1",
+  "version": "0.6.5-b",
   "description": "Visual Planner - desktop version based on Electron",
   "main": "main.js",
   "author": "Visual Planner",
@@ -34,11 +34,15 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },

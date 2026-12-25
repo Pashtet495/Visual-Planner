@@ -186,8 +186,8 @@
         margin-left: 2px;
       }
 
-      /* THEME TOGGLE */
-      #theme-toggle {
+      /* v0.6.5: кнопка настроек (на месте бывшего переключателя темы) */
+      #app-settings-btn {
         background: none;
         border: 1px solid var(--border-color);
         width: 32px;
@@ -200,8 +200,18 @@
         justify-content: center;
         color: var(--text-primary);
       }
-      #theme-toggle:hover {
+      #app-settings-btn:hover {
         background: var(--accent-bg);
+      }
+      /* v0.6.5: кнопка «Обновить» — пересчёт групп раскладки;
+         класс .is-disabled ставится из JS, если групп нет */
+      #btn-recalc-groups.is-disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      #btn-recalc-groups.is-disabled:hover {
+        background: var(--bg-tertiary);
+        border-color: var(--border-color);
       }
 
       /* MAIN AREA */
@@ -292,6 +302,19 @@
         font-size: 11px;
         pointer-events: none;
       }
+      /* v0.6.1: подпись значения аргумента над блоком (фильтр → показ
+         значений аргументов / «глаз» в панели свойств). Обводка цветом
+         фона делает текст читаемым поверх любых связей и заливок */
+      .arg-value-label {
+        fill: var(--accent);
+        font-size: 11px;
+        font-weight: 600;
+        pointer-events: none;
+        paint-order: stroke fill;
+        stroke: var(--bg-primary);
+        stroke-width: 3px;
+        stroke-linejoin: round;
+      }
       .node-group:hover .node-shape {
         stroke: var(--edge-hover);
       }
@@ -305,6 +328,20 @@
         stroke-width: 3;
         stroke-dasharray: 6, 3;
         filter: drop-shadow(0 0 4px var(--accent));
+      }
+      /* v0.5.1: related-blocks halo (nodes linked to current selection).
+         Drawn as a separate element behind the shape so it never conflicts
+         with color highlights, search highlights or selection styles. */
+      .node-group .linked-halo {
+        fill: rgba(138, 180, 248, 0.08);
+        stroke: rgba(138, 180, 248, 0.55);
+        stroke-width: 1.5;
+        stroke-dasharray: 5, 4;
+        pointer-events: none;
+      }
+      [data-theme="light"] .node-group .linked-halo {
+        fill: rgba(46, 111, 217, 0.06);
+        stroke: rgba(46, 111, 217, 0.45);
       }
       .node-group.highlight-0 .node-shape {
         stroke: #ff6b6b;
@@ -334,6 +371,14 @@
       .node-group.connect-target .node-shape {
         stroke: #8ab4f8;
         stroke-width: 4;
+        filter: drop-shadow(0 0 10px #8ab4f8);
+        animation: pulse-target 1s infinite;
+      }
+      /* v0.5.9: cross-scheme link drop highlight for a whole frame
+         (scheme border of an inserted scheme in an assembly) */
+      .asm-frame.connect-target-frame .asm-frame-body {
+        stroke: #8ab4f8;
+        stroke-width: 3;
         filter: drop-shadow(0 0 10px #8ab4f8);
         animation: pulse-target 1s infinite;
       }
@@ -406,6 +451,157 @@
         stroke: var(--edge-hover);
       }
 
+      /* v0.5.7: pencil (note) and snowflake (freeze) buttons on a connection
+         line are hidden until the line is hovered; they stay always visible
+         when the note exists / the freeze is active (has-note / is-frozen),
+         while the edge is selected, or while it is being hovered */
+      #graph-svg .edge-label-group:not(.has-note),
+      #graph-svg .freeze-edge-btn:not(.is-frozen) {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+      }
+      #graph-svg .edge-hover .edge-label-group:not(.has-note),
+      #graph-svg .edge-hover .freeze-edge-btn:not(.is-frozen),
+      #graph-svg .edge-selected .edge-label-group:not(.has-note),
+      #graph-svg .edge-selected .freeze-edge-btn:not(.is-frozen) {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* v0.5.10: invisible hover bridge between the line and the pencil/
+         snowflake buttons. It ALWAYS accepts the pointer (even while the
+         controls are hidden with pointer-events:none), so the hover chain
+         line -> bridge -> buttons is never broken; clicks are forwarded to
+         the edge itself, behaviour in the overlap is unchanged. */
+      #graph-svg .edge-controls-bridge {
+        fill: transparent;
+        pointer-events: all;
+        cursor: pointer;
+      }
+
+      /* v0.5.10: clickable block-link chips inside note blocks
+         ([[id]] / [[id|label]] rendered as inline buttons in the text) */
+      #graph-svg .note-link-chip {
+        cursor: pointer;
+      }
+      #graph-svg .note-link-chip rect {
+        fill: var(--accent-bg);
+        fill-opacity: 0.9;
+        stroke: var(--accent);
+        stroke-width: 1;
+      }
+      #graph-svg .note-link-chip:hover rect {
+        stroke-width: 2;
+        filter: drop-shadow(0 0 3px var(--accent));
+      }
+      #graph-svg .note-link-chip text {
+        fill: var(--text-primary);
+        pointer-events: none;
+      }
+
+      /* v0.5.10: block links inside the note popup body */
+      .np-block-link {
+        display: inline-block;
+        margin: 1px 2px;
+        padding: 1px 8px;
+        font-size: 11px;
+        line-height: 16px;
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .np-block-link:hover {
+        filter: brightness(1.15);
+      }
+
+      /* v0.5.7: thin dashed leash from the anchor point on the line to a
+         detached edge note */
+      #graph-svg .edge-note-leash {
+        stroke: var(--text-muted);
+        stroke-width: 1;
+        stroke-dasharray: 3, 3;
+        pointer-events: none;
+      }
+
+      /* v0.5.7: paperclip attachment indicator on blocks */
+      #graph-svg .att-indicator-btn {
+        cursor: pointer;
+      }
+      #graph-svg .att-indicator-btn:hover circle {
+        fill: var(--accent-bg);
+      }
+
+      /* v0.5.7 (assemblies): bottom-layer background canvases of frames —
+         never interactive, links are drawn above them */
+      #graph-svg .asm-frame-body-bg,
+      #graph-svg .subgraph-rect-bg {
+        pointer-events: none;
+      }
+
+      /* v0.5.7: search field flash on Ctrl+F */
+      #search-container.search-flash #search-input {
+        border-color: var(--accent);
+        animation: vp-search-pulse 0.35s ease 4;
+      }
+      @keyframes vp-search-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 2px var(--accent-bg);
+        }
+        50% {
+          box-shadow: 0 0 0 4px var(--accent-bg), 0 0 12px var(--accent);
+        }
+      }
+
+      /* v0.5.7: shape thumbnail buttons in the new-block modal */
+      .nn-shape-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 2px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition:
+          border-color 0.12s,
+          background 0.12s,
+          color 0.12s;
+      }
+      .nn-shape-btn:hover {
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+      }
+      .nn-shape-btn.selected {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-bg);
+      }
+
+      /* v0.5.7: "бесцветный" button in the color pickers */
+      .highlight-color-btn.highlight-color-none {
+        position: relative;
+        background: var(--bg-input);
+        border: 1px solid var(--border-color);
+      }
+      .highlight-color-btn.highlight-color-none::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 50%;
+        height: 2px;
+        background: var(--text-muted);
+        transform: rotate(-45deg);
+      }
+      .highlight-color-btn.highlight-color-none.active {
+        border-color: var(--text-primary);
+      }
+
       /* EDGE ARROW TOGGLE ZONES */
       .edge-arrow-zone {
         cursor: pointer;
@@ -427,6 +623,9 @@
         display: flex;
         flex-shrink: 0;
         z-index: 50;
+        /* v0.6.5: якорь для кнопки скрытия панели — она позиционируется
+           относительно wrapper'а и движется вместе с панелью */
+        position: relative;
       }
       #right-panel-resize {
         width: 5px;
@@ -458,27 +657,80 @@
         overflow: hidden;
         border-left: none;
       }
-      #right-panel.collapsed + #right-panel-collapse-btn {
-        right: 0;
-      }
+      /* v0.6.5: кнопка скрытия/показа правой панели — ребёнок wrapper'а
+         (right:100% — прижата к его левому краю, т.е. к кромке панели).
+         Никакой ручной синхронизации координат: панель сжалась (width:0) —
+         кнопка сама оказалась у правого края экрана. */
       #right-panel-collapse-btn {
         position: absolute;
-        top: 50px;
-        right: 260px;
+        top: 10px;
+        right: 100%;
+        margin-right: 4px;
         z-index: 55;
-        background: var(--bg-tertiary);
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        background: var(--bg-secondary);
         border: 1px solid var(--border-color);
-        border-radius: 4px 0 0 4px;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px var(--shadow);
         color: var(--text-secondary);
         cursor: pointer;
-        font-size: 14px;
-        padding: 6px 4px;
+        font-size: 13px;
         line-height: 1;
-        transition: right 0.15s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       #right-panel-collapse-btn:hover {
         background: var(--accent-bg);
         color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+      /* v0.6.5: сворачиваемые разделы правого меню — единый заголовок
+         с треугольником ▼/▶ на линии-разделителе */
+      .rp-collapse-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        user-select: none;
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+        margin-top: -1px;
+      }
+      .rp-collapse-header:hover {
+        background: var(--bg-tertiary);
+      }
+      .rp-collapse-header .rp-tri {
+        font-size: 9px;
+        color: var(--text-muted);
+        flex-shrink: 0;
+        width: 10px;
+        text-align: center;
+      }
+      .rp-collapse-header .rp-h-text {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* подразделы (Аргументы, Управление выделениями, Невыполненные задачи,
+         сборка) — синий жирный, как у «Управления выделениями» */
+      .rp-collapse-header.rp-h-blue .rp-h-text {
+        font-size: 12px;
+        font-weight: bold;
+        color: var(--accent);
+      }
+      /* свойства блоков/связей/сабграфов — другой дизайн: серый мелкий */
+      .rp-collapse-header.rp-h-gray .rp-h-text {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      .rp-body.collapsed {
+        display: none;
       }
       #right-panel h3 {
         padding: 8px 10px;
@@ -606,27 +858,13 @@
       }
 
       /* GLOBAL TODO LIST */
+      /* v0.6.5: раздел переведён на общий механизм сворачивания
+         (.rp-collapse-header), линия — border-top секции */
       #global-todos-section {
         border-top: 1px solid var(--border-color);
-        padding: 8px 10px;
       }
-      #global-todos-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        font-size: 12px;
-        color: var(--accent);
-        font-weight: bold;
-        margin-bottom: 4px;
-        user-select: none;
-      }
-      #global-todos-header:hover {
-        opacity: 0.8;
-      }
-      #global-todos-toggle {
-        font-size: 10px;
-        color: var(--text-muted);
+      #global-todos-body {
+        padding: 0 10px 8px;
       }
       #global-todos-list {
         max-height: 400px;
@@ -1055,6 +1293,12 @@
       #gantt-panel.collapsed {
         height: 28px !important;
       }
+      /* v0.5.11: in the collapsed panel the 6px resize handle pushed the
+         toggle button a few pixels below the bottom edge of the window —
+         hide the handle so the 28px button fits the 28px panel exactly */
+      #gantt-panel.collapsed #gantt-resize {
+        display: none;
+      }
       #gantt-toggle {
         width: 100%;
         height: 28px;
@@ -1071,6 +1315,57 @@
       }
       #gantt-toggle:hover {
         background: var(--accent-bg);
+      }
+      /* v0.5.12: режим фильтра — переключатель с подписями (как
+         «Граф/Канбан» в шапке) вместо двух кнопок */
+      #filter-mode-row .switcher-label {
+        cursor: pointer;
+        color: var(--text-secondary);
+        font-size: 11px;
+      }
+      #filter-mode-row .switcher-label.active {
+        color: var(--accent);
+        font-weight: bold;
+      }
+      #filter-mode-row .toggle-switch {
+        flex-shrink: 0;
+      }
+      /* v0.5.12: кнопка-воронка фильтра — стили из inline перенесены сюда,
+         чтобы состояние .active могло их перекрывать */
+      #filter-toggle {
+        margin-left: 2px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        cursor: pointer;
+        padding: 3px 5px;
+        border-radius: 3px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* v0.5.12: вжатое состояние кнопки-воронки — контрастная заливка
+         акцентом (фильтр активен, даже если меню свернуто; сброс фильтра
+         возвращает обычный вид) */
+      #filter-toggle.active {
+        background: var(--accent);
+        color: var(--bg-primary);
+        border-color: var(--accent);
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+      }
+      /* v0.5.11: призраки фильтра — радикальное уменьшение яркости скрытых
+         блоков; остаточные следы цветовой маркировки (подсветки) остаются
+         различимыми, т.к. прозрачность общая для всей группы */
+      .node-group.filter-ghost {
+        opacity: 0.13;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .edge-group.edge-ghost {
+        opacity: 0.13;
+        pointer-events: none;
+        transition: opacity 0.2s;
       }
       #gantt-resize {
         width: 100%;
@@ -1181,16 +1476,300 @@
         margin: 2px 0;
       }
 
-      /* ADD NODE BUTTON AREA */
+      /* ADD NODE BUTTON AREA — v0.5.11: единая рамка вокруг значка Ганта с
+         чекбоксами форм, кнопок форм и перенесённых из шапки инструментов.
+         v0.6.4: панель — обычный элемент общего стека левых панелей
+         (static), не абсолютная; сворачивается кнопкой ❮/❯ */
       #add-node-area {
-        position: absolute;
-        top: 10px;
-        left: 10px;
         display: flex;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 4px;
+        max-width: 560px;
+      }
+      /* v0.6.4: общий стек левых верхних панелей (тулбар + дерево сборки):
+         колонка с зазором — дерево всегда ниже тулбара, без наезжания;
+         пустая область стека не перехватывает клики canvas */
+      /* v0.6.5: общий стек левых верхних панелей (тулбар + дерево сборки)
+         примагничен к кромке левой панели: left:4px — стек стоит вплотную
+         к линии панель/область и двигается вместе с ней (панель — flex-сосед
+         graph-area). top:50px — ниже кнопки скрытия панели (которая всегда
+         на кромке вверху) + зазор */
+      #graph-top-left-stack {
+        position: absolute;
+        top: 50px;
+        left: 4px;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
         z-index: 10;
+        pointer-events: none;
+      }
+      #graph-top-left-stack > * {
+        pointer-events: auto;
+      }
+      /* v0.6.4: ряд «кнопка сворачивания + содержимое тулбара» */
+      #anp-body-row {
+        display: flex;
+        align-items: stretch;
+        gap: 4px;
+      }
+      #anp-collapse-btn {
+        width: 18px;
+        padding: 0;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 10px;
+      }
+      #anp-collapse-btn:hover {
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+      #anp-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      /* v0.6.4/v0.6.5: свёрнутый тулбар — обёртка с 4 кнопками + кнопка
+         раскрытия, появляющаяся при наведении. Обёртка скрыта, пока
+         тулбар развёрнут; сам ряд примагничен к кромке левой панели */
+      #anp-mini-wrap {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+      #add-node-area.collapsed #anp-mini-wrap {
+        display: flex;
+      }
+      #anp-mini-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 6px 4px;
+        user-select: none;
+      }
+      /* v0.6.5: кнопка раскрытия тулбара — видна только при наведении
+         курсора на область 4 кнопок (или на неё саму) */
+      #anp-mini-expand {
+        width: 100%;
+        height: 32px;
+        padding: 0;
+        font-size: 12px;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 2px 10px var(--shadow);
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #anp-mini-expand:hover {
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border-color: var(--border-hover);
+      }
+      #anp-mini-wrap:hover #anp-mini-expand {
+        display: inline-flex;
+      }
+      #anp-mini-row button {
+        width: 32px;
+        height: 32px;
+        padding: 2px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #anp-mini-row button svg {
+        width: 100%;
+        height: 100%;
+      }
+      #add-node-area.collapsed #anp-frame,
+      #add-node-area.collapsed #anp-hint-plate,
+      /* v0.6.5: в свёрнутом виде старая спинка-кнопка и кнопка вставки
+         в сборку не нужны: раскрытие — через hover-кнопку, вставка —
+         через мини-кнопку 📥 */
+      #add-node-area.collapsed #anp-collapse-btn,
+      #add-node-area.collapsed #asm-add-btn {
+        display: none !important;
+      }
+      /* v0.5.12: рамка — горизонтальная компоновка: слева блоки (чекбоксы
+         Ганта + фигуры), затем линия-разделитель, справа инструменты
+         сабграфов */
+      #anp-frame {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 2px 10px var(--shadow);
+        padding: 6px 8px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        user-select: none;
+      }
+      #anp-main-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      /* v0.5.12: отчёрченная вертикальная линия между обычными блоками и
+         инструментами сабграфов — разделяет общую подложку рамки */
+      #anp-divider {
+        width: 1px;
+        align-self: stretch;
+        background: var(--border-color);
+        flex-shrink: 0;
+      }
+      #anp-tools-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      #anp-tools-col button {
+        width: 32px;
+        height: 26px;
+        padding: 0;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #anp-tools-col button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      #anp-tools-col button:disabled:hover {
+        background: var(--bg-tertiary);
+        color: var(--text-secondary);
+        border-color: var(--border-color);
+      }
+      /* v0.5.12: слот чекбокса Ганта — 32px, как у кнопки фигуры под ним,
+         чтобы чекбокс стоял ровно над своей фигурой */
+      .anp-cb-slot {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .anp-cb-slot input {
+        cursor: pointer;
+        width: auto;
+        margin: 0;
+      }
+      /* распорка под значок Ганта в ряду фигур — держит выравнивание
+         чекбоксов над фигурами */
+      .anp-row-spacer {
+        width: 18px;
+        flex-shrink: 0;
+      }
+      .anp-row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
         flex-wrap: wrap;
-        max-width: 500px;
+      }
+      .anp-gantt-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .anp-gantt-icon svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+      .anp-auto-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        color: var(--text-muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .anp-auto-label input {
+        cursor: pointer;
+        width: auto;
+        margin: 0;
+      }
+      /* v0.5.11: плашка-подсказка, выезжающая под панелью при простом клике
+         по кнопкам форм (вместо вытягивания блока) */
+      #anp-hint-plate {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        background: var(--accent-bg);
+        border: 1px solid var(--accent);
+        color: var(--text-primary);
+        font-size: 11px;
+        line-height: 1.4;
+        padding: 0 10px;
+        border-radius: 5px;
+        max-width: 440px;
+        transition:
+          max-height 0.25s ease,
+          opacity 0.25s ease,
+          padding 0.25s ease;
+        pointer-events: none;
+      }
+      #anp-hint-plate.visible {
+        max-height: 60px;
+        opacity: 1;
+        padding: 6px 10px;
+      }
+      /* v0.5.11: плавающий предпросмотр формы блока при перетаскивании
+         из верхней левой панели на полотно */
+      .panel-drag-preview {
+        position: fixed;
+        z-index: 9000;
+        width: 34px;
+        height: 30px;
+        pointer-events: none;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        padding: 3px;
+        opacity: 0.9;
+        box-shadow: 0 4px 14px var(--shadow);
+      }
+      .panel-drag-preview svg {
+        width: 100%;
+        height: 100%;
+        color: var(--accent);
+      }
+      .panel-drag-preview.ok {
+        border-color: var(--accent);
+        opacity: 1;
       }
       #add-node-area button {
         background: var(--bg-tertiary);
@@ -1580,6 +2159,8 @@
         flex-shrink: 0;
         z-index: 50;
         flex-direction: row-reverse;
+        /* v0.6.5: якорь для кнопки скрытия панели */
+        position: relative;
       }
       #left-panel-resize {
         width: 5px;
@@ -1611,27 +2192,35 @@
         overflow: hidden;
         border-right: none;
       }
-      #left-panel.collapsed ~ #left-panel-collapse-btn {
-        left: 0;
-      }
+      /* v0.6.5: кнопка скрытия/показа левой панели — ребёнок wrapper'а
+         (left:100% — прижата к его правому краю, т.е. к кромке панели).
+         Панель сжалась (width:0) — кнопка сама у края экрана; ресайз
+         панели двигает кнопку автоматически, без JS-синхронизации. */
       #left-panel-collapse-btn {
         position: absolute;
-        top: 50px;
-        left: 320px;
+        top: 10px;
+        left: 100%;
+        margin-left: 4px;
         z-index: 55;
-        background: var(--bg-tertiary);
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        background: var(--bg-secondary);
         border: 1px solid var(--border-color);
-        border-radius: 0 4px 4px 0;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px var(--shadow);
         color: var(--text-secondary);
         cursor: pointer;
-        font-size: 14px;
-        padding: 6px 4px;
+        font-size: 13px;
         line-height: 1;
-        transition: left 0.15s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
       #left-panel-collapse-btn:hover {
         background: var(--accent-bg);
         color: var(--text-primary);
+        border-color: var(--border-hover);
       }
       #chat-header {
         display: flex;
@@ -1737,13 +2326,13 @@
         font-family: "Consolas", "Monaco", monospace;
         cursor: pointer;
         margin-top: 6px;
-        padding: 0 4px;
-        opacity: 0;
+        padding: 0 6px;
+        opacity: 0.55;
         transition: opacity 0.15s, background 0.15s, color 0.15s;
         line-height: 1;
       }
       .chat-msg.assistant:hover .msg-raw-btn {
-        opacity: 0.6;
+        opacity: 1;
       }
       .chat-msg .msg-raw-btn:hover {
         opacity: 1 !important;
@@ -1751,6 +2340,114 @@
         color: var(--text-primary);
         border-color: var(--accent);
       }
+
+      /* ============ v0.6.0b: чипы MCP-инструментов в чате ============ */
+      .msg-tool-log {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin-top: 6px;
+      }
+      .msg-tool-log:empty {
+        display: none;
+      }
+      .msg-tool-chip {
+        font-size: 10px;
+        font-family: "Consolas", "Monaco", monospace;
+        color: var(--text-secondary);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 2px 7px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .msg-tool-chip.err {
+        color: #c0392b;
+        border-color: #e6b0aa;
+      }
+      /* v0.6.0b: чип с раскрывающимися сырыми данными команды */
+      .msg-tool-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .msg-tool-chip.expandable {
+        cursor: pointer;
+      }
+      .msg-tool-chip.expandable:hover {
+        border-color: var(--accent);
+        color: var(--text-primary);
+      }
+      .msg-tool-detail {
+        display: none;
+        margin: 0 0 2px 10px;
+      }
+      .msg-tool-detail.open {
+        display: block;
+      }
+      .msg-tool-detail pre {
+        margin: 0;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 9.5px;
+        line-height: 1.4;
+        color: var(--text-secondary);
+        background: var(--bg-input);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 6px;
+        max-height: 220px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      /* ============ v0.6.0b: бейдж согласования действий нейросети ============ */
+      /* 3 состояния спец-фильтра: "?" — NULL (pending), "✓" — 1 (approved),
+         "✗" — 0 (rejected). Клик открывает попап ответа пользователя. */
+      .coord-badge {
+        cursor: pointer;
+      }
+      .coord-badge .coord-badge-bg {
+        fill: #ffd93d;
+        stroke: #b8860b;
+        stroke-width: 1.2;
+      }
+      .coord-badge .coord-badge-text {
+        fill: #5c4a00;
+        font-size: 10px;
+        font-weight: bold;
+      }
+      .coord-badge.coord-approved .coord-badge-bg {
+        fill: #6bcb77;
+        stroke: #2e7d32;
+      }
+      .coord-badge.coord-approved .coord-badge-text {
+        fill: #0f3d14;
+      }
+      .coord-badge.coord-rejected .coord-badge-bg {
+        fill: #ff6b6b;
+        stroke: #a93226;
+      }
+      .coord-badge.coord-rejected .coord-badge-text {
+        fill: #4d0f0a;
+      }
+      .coord-badge:hover .coord-badge-bg {
+        stroke-width: 2;
+      }
+      #coord-popup-overlay {
+        cursor: default;
+      }
+      .coord-btn-approve { background: #6bcb77; color: #103a15; }
+      .coord-btn-approve:hover { filter: brightness(1.06); }
+      .coord-btn-reject { background: #ff6b6b; color: #4d0f0a; }
+      .coord-btn-reject:hover { filter: brightness(1.06); }
+      .coord-btn-reset { background: var(--bg-secondary, #eee); color: var(--text-secondary, #555); }
+      .coord-btn-reset:hover { filter: brightness(0.97); }
+
       #raw-response-overlay {
         position: fixed;
         top: 0; left: 0; width: 100%; height: 100%;
@@ -1801,21 +2498,96 @@
         background: var(--accent-bg);
         color: var(--text-primary);
       }
-      #raw-response-modal textarea {
+      .raw-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #raw-response-modal .raw-copy-btn {
+        background: none;
+        border: 1px solid var(--border-color);
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 3px;
+      }
+      #raw-response-modal .raw-copy-btn:hover {
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border-color: var(--accent);
+      }
+      .raw-tabs {
+        display: flex;
+        gap: 4px;
+        padding: 8px 16px 0 16px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .raw-tab {
+        border: 1px solid var(--border-color);
+        border-bottom: none;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 4px 4px 0 0;
+        cursor: pointer;
+      }
+      .raw-tab.active {
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border-color: var(--accent);
+      }
+      .raw-tab.disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #raw-response-content {
         flex: 1;
         width: 100%;
         min-height: 300px;
+        overflow-y: auto;
+        padding: 10px 16px 16px 16px;
         background: var(--bg-input);
         color: var(--text-primary);
-        border: none;
-        padding: 12px;
+      }
+      .raw-note {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin: 6px 0 3px 0;
+      }
+      .raw-block {
+        margin-bottom: 10px;
+      }
+      .raw-block-head {
         font-family: "Consolas", "Monaco", monospace;
         font-size: 11px;
-        line-height: 1.5;
-        resize: none;
-        outline: none;
+        font-weight: bold;
+        color: var(--accent);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        padding: 3px 8px;
+        margin-bottom: 4px;
+      }
+      .raw-block-head.err {
+        color: #c0392b;
+        border-color: #e6b0aa;
+      }
+      .raw-pre {
+        margin: 0;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 10.5px;
+        line-height: 1.45;
         white-space: pre-wrap;
         word-break: break-all;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 8px;
+        max-height: 320px;
+        overflow-y: auto;
+        color: var(--text-primary);
       }
       #chat-input-area {
         display: flex;
@@ -2196,6 +2968,30 @@
         z-index: 5;
         cursor: default;
       }
+      /* v0.5.11: grip handle for kanban columns (этапы) — dotted "рельефные
+         полосочки" marking the draggable zone */
+      .kanban-col-grip {
+        width: 14px;
+        height: 26px;
+        flex-shrink: 0;
+        cursor: grab;
+        border-radius: 3px;
+        background-image: radial-gradient(
+          circle,
+          var(--text-muted) 1.2px,
+          transparent 1.5px
+        );
+        background-size: 5px 6px;
+        background-position: center;
+        opacity: 0.75;
+      }
+      .kanban-col-grip:hover {
+        opacity: 1;
+        background-color: var(--accent-bg);
+      }
+      .kanban-col-grip:active {
+        cursor: grabbing;
+      }
       .kanban-column-color-dot {
         width: 14px;
         height: 14px;
@@ -2556,4 +3352,903 @@
         opacity: 0.6;
         pointer-events: none;
       }
+
+      /* ============================================================
+         v0.5.1: STARTUP DIALOG (file-oriented start)
+         ============================================================ */
+      #startup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 6000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #startup-overlay.active {
+        display: flex;
+      }
+      #startup-modal {
+        background: var(--modal-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 0 8px 32px var(--shadow);
+        color: var(--text-primary);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        font-size: 12px;
+        width: 90%;
+        /* v0.6.4: окно расширено с 780 до 1280 px — колонкам хватает места */
+        max-width: 1280px;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+      }
+      #startup-modal h3 {
+        margin: 0;
+        padding: 14px 16px 4px;
+        font-size: 15px;
+        color: var(--accent);
+      }
+      #startup-modal .startup-subtitle {
+        padding: 0 16px 10px;
+        color: var(--text-secondary);
+        line-height: 1.4;
+      }
+      #startup-recent-wrap {
+        flex: 1;
+        min-height: 140px;
+        overflow-y: auto;
+        margin: 0 16px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+      }
+      #startup-recent-table {
+        width: 100%;
+        border-collapse: collapse;
+        /* v0.6.4: фиксированная сетка колонок — длинное название схемы
+           больше не сжимает столбец «Путь» */
+        table-layout: fixed;
+      }
+      /* v0.6.4: ширины колонок: название / путь / создан / изменён / кнопка
+         удаления из списка; путь занимает всё остальное место */
+      #startup-recent-table th:nth-child(1) {
+        width: 250px;
+      }
+      #startup-recent-table th:nth-child(2) {
+        width: auto;
+      }
+      #startup-recent-table th:nth-child(3) {
+        width: 130px;
+      }
+      #startup-recent-table th:nth-child(4) {
+        width: 130px;
+      }
+      #startup-recent-table th:nth-child(5) {
+        width: 40px;
+      }
+      #startup-recent-table th {
+        position: sticky;
+        top: 0;
+        background: var(--bg-tertiary);
+        text-align: left;
+        padding: 6px 10px;
+        font-size: 11px;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--border-color);
+        z-index: 1;
+      }
+      #startup-recent-table td {
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--border-color);
+        vertical-align: middle;
+      }
+      #startup-recent-table tr.startup-row {
+        cursor: pointer;
+      }
+      #startup-recent-table tr.startup-row:hover {
+        background: var(--bg-input);
+      }
+      #startup-recent-table tr.startup-row.row-selected {
+        background: var(--accent-bg);
+      }
+      .startup-row .row-name {
+        font-weight: bold;
+        white-space: nowrap;
+        /* v0.6.4: длинное название обрезается многоточием — сетка стабильна */
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .startup-row .row-path {
+        font-family: monospace;
+        font-size: 11px;
+        color: var(--text-secondary);
+        word-break: break-all;
+      }
+      .startup-row .row-date {
+        white-space: nowrap;
+        color: var(--text-secondary);
+      }
+      .startup-row.row-missing td {
+        opacity: 0.55;
+      }
+      .startup-row .row-missing-note {
+        color: var(--todo-pending);
+        font-size: 10px;
+        display: block;
+      }
+      .startup-remove-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 3px;
+        line-height: 1;
+      }
+      .startup-remove-btn:hover {
+        color: var(--todo-pending);
+        background: var(--bg-input);
+      }
+      #startup-recent-empty {
+        padding: 28px 12px;
+        text-align: center;
+        color: var(--text-secondary);
+      }
+      #startup-modal .startup-actions {
+        display: flex;
+        /* v0.6.4: слева «Обзор...» + «Открыть», справа «Создать схему» и
+           «Создать сборку» */
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 16px 14px;
+      }
+      .startup-actions-left,
+      .startup-actions-right {
+        display: flex;
+        gap: 10px;
+      }
+      .startup-btn-secondary:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .startup-btn-secondary:disabled:hover {
+        border-color: var(--border-color);
+        filter: none;
+      }
+      .startup-btn-primary {
+        background: var(--accent-bg-hover);
+        color: #ffffff;
+        border: 1px solid var(--border-hover);
+        border-radius: 4px;
+        padding: 8px 18px;
+        font-size: 12px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .startup-btn-primary:hover {
+        filter: brightness(1.15);
+      }
+      [data-theme="light"] .startup-btn-primary {
+        color: #1d2939;
+      }
+      .startup-btn-secondary {
+        background: var(--bg-input);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 8px 18px;
+        font-size: 12px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .startup-btn-secondary:hover {
+        border-color: var(--border-hover);
+      }
+
+      /* ============================================================
+         v0.5.3: CLOSE WARNING modal (unsaved changes on quit / tab
+         close / open file). Rendered inside the page with the
+         maximum z-index so it always sits above every other UI
+         element. Unlike the native Chromium confirm() dialog it does
+         not steal keyboard focus: after closing, focus is restored
+         to the previously active element and text input keeps working.
+         ============================================================ */
+      #closewarn-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 2147483000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      #closewarn-overlay.active {
+        display: flex;
+      }
+      #closewarn-modal {
+        background: var(--modal-bg);
+        border: 1px solid var(--border-hover);
+        border-radius: 8px;
+        box-shadow: 0 10px 40px var(--shadow);
+        color: var(--text-primary);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        font-size: 12px;
+        width: 90%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+      }
+      #closewarn-modal h3 {
+        margin: 0;
+        padding: 14px 16px 4px;
+        font-size: 15px;
+        color: var(--todo-pending);
+      }
+      #closewarn-text {
+        padding: 6px 16px 4px;
+        color: var(--text-primary);
+        line-height: 1.5;
+        white-space: pre-line;
+        word-break: break-word;
+      }
+      #closewarn-modal .closewarn-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 16px 16px;
+      }
+      .closewarn-btn-danger {
+        background: var(--todo-pending);
+        color: #ffffff;
+        border: 1px solid var(--border-hover);
+        border-radius: 4px;
+        padding: 8px 18px;
+        font-size: 12px;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .closewarn-btn-danger:hover {
+        filter: brightness(1.12);
+      }
+
+      /* ============================================================
+         v0.5.4: ASSEMBLY (*.gmemas) canvas
+         ============================================================ */
+      #asm-add-btn {
+        display: none;
+        width: 100%;
+        margin-bottom: 6px;
+        padding: 9px 10px;
+        font-size: 13px;
+        font-weight: bold;
+        font-family: inherit;
+        color: var(--text-primary);
+        background: var(--accent-bg);
+        border: 1.5px solid var(--accent);
+        border-radius: 6px;
+        cursor: pointer;
+        text-align: center;
+      }
+      #asm-add-btn:hover {
+        filter: brightness(1.15);
+      }
+      /* v0.5.5: keep the block buttons available in assembly mode too
+         (assemblies support root blocks like normal schemes) */
+      /* v0.5.11: в сборке скрывается только плашка-подсказка — кнопки форм
+         и чекбоксы Ганта остаются (корневые блоки сборки создаются ими) */
+      #add-node-area.assembly-mode #anp-hint-plate {
+        display: none !important;
+      }
+      .tab-asm-icon {
+        color: var(--accent);
+        font-weight: bold;
+        margin-right: 2px;
+        font-size: 12px;
+      }
+      .asm-panel-path {
+        font-family: monospace;
+        font-size: 10px;
+        color: var(--text-secondary);
+        word-break: break-all;
+        margin: 2px 0 6px;
+      }
+      .asm-frame.asm-selected > rect:first-child {
+        filter: drop-shadow(0 0 6px var(--accent));
+      }
+      /* v0.5.7: .asm-port styles removed — frame blocks use the real
+         .connection-port rendered by the shared scheme primitives.
+         v0.5.8: .asm-link styles removed — cross-scheme links are real
+         .edge-* elements rendered by the shared edge engine. */
+
+      /* Bright flash highlight for a block opened via vplanner:// deeplink */
+      @keyframes vpDeeplinkFlash {
+        0%,
+        100% {
+          filter: none;
+        }
+        25%,
+        75% {
+          filter: drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 22px #ffd93d);
+        }
+        50% {
+          filter: drop-shadow(0 0 16px #ffb347) drop-shadow(0 0 30px #ffd93d);
+        }
+      }
+      .vp-deeplink-flash {
+        animation: vpDeeplinkFlash 1.6s ease-in-out infinite;
+      }
     
+      /* ============================================================
+         v0.5.5: startup dialog - row "Открыть" button + no text
+         selection on double click
+         ============================================================ */
+      #startup-recent-table {
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #startup-recent-table td.row-actions {
+        white-space: nowrap;
+        text-align: right;
+      }
+      /* v0.6.4: кнопка «Открыть» в строке больше не нужна — она общая,
+         внизу окна; стили удалены. Выбор строки больше не добавляет
+         столбец — сетка таблицы стабильна. */
+
+      /* ============================================================
+         v0.5.5: drop-zone modal - assembly buttons + file name
+         ============================================================ */
+      #dz-file-name {
+        color: var(--text-secondary);
+        font-size: 12px;
+        margin: -6px 0 10px;
+        word-break: break-all;
+        text-align: center;
+      }
+      #drop-zone-modal .dz-btns button.dz-btn-asm-current,
+      #drop-zone-modal .dz-btns button.dz-btn-asm-new {
+        background: var(--accent-bg);
+        color: var(--text-primary);
+        border: 1px solid var(--accent);
+      }
+      #drop-zone-modal .dz-btns button.dz-btn-asm-current:hover,
+      #drop-zone-modal .dz-btns button.dz-btn-asm-new:hover {
+        filter: brightness(1.12);
+      }
+
+      /* ============================================================
+         v0.5.5: assembly tree panel (ASCII tree of nested
+         *.gmem / *.gmemas), top-left of the graph area.
+         v0.6.4: панель — обычный элемент общего стека левых панелей
+         (ниже тулбара, без пересечений); ограничение высоты — остаток
+         стека, длинное дерево скроллится внутри панели; панель
+         сворачивается в значок мини-схемы с горизонтальным деревом.
+         ============================================================ */
+      #asm-tree-panel {
+        display: none;
+        position: static;
+        z-index: 60;
+        max-width: 340px;
+        max-height: 100%;
+        min-height: 0;
+        overflow: auto;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 4px 14px var(--shadow);
+        padding: 6px 8px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: var(--text-primary);
+        user-select: none;
+        -webkit-user-select: none;
+        white-space: pre;
+      }
+      #asm-tree-panel.active {
+        display: block;
+      }
+      /* v0.6.4: свёрнутая панель дерева — рамка не нужна, остаётся значок */
+      #asm-tree-panel.asm-tree-collapsed {
+        background: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        overflow: visible;
+      }
+      /* v0.6.4: значок свёрнутого дерева — мини-схема с горизонтальным
+         деревом (блочек, из которого идут линии к двум блочкам ниже) */
+      .asm-tree-mini-btn {
+        /* v0.6.5: 32×32 — единый размер и стиль с кнопками кромки */
+        width: 32px;
+        height: 32px;
+        padding: 3px;
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: 0 4px 14px var(--shadow);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .asm-tree-mini-btn:hover {
+        color: var(--accent);
+        border-color: var(--border-hover);
+      }
+      .asm-tree-mini-btn svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      /* v0.6.4: кнопка сворачивания панели дерева в заголовке */
+      #asm-tree-collapse-btn {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 12px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        line-height: 1;
+        flex-shrink: 0;
+        font-family: inherit;
+      }
+      #asm-tree-collapse-btn:hover {
+        color: var(--text-primary);
+        background: var(--bg-input);
+      }
+      #asm-tree-panel .asm-tree-title {
+        font-weight: bold;
+        color: var(--accent);
+        margin-bottom: 2px;
+        /* v0.6.4: заголовок — флекс-ряд: название + кнопка сворачивания */
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #asm-tree-panel .asm-tree-title .asm-tree-title-text {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #asm-tree-panel .asm-tree-row {
+        cursor: pointer;
+        display: flex;
+        align-items: baseline;
+      }
+      #asm-tree-panel .asm-tree-row:hover {
+        background: var(--bg-tertiary);
+      }
+      #asm-tree-panel .asm-tree-row.asm-tree-selected {
+        background: var(--accent-bg);
+      }
+      #asm-tree-panel .asm-tree-row .asm-tree-toggle {
+        color: var(--text-muted);
+        width: 14px;
+        flex-shrink: 0;
+        text-align: center;
+      }
+      #asm-tree-panel .asm-tree-row .asm-tree-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #asm-tree-panel .asm-tree-row .asm-tree-meta {
+        color: var(--text-muted);
+        font-size: 10px;
+        margin-left: 6px;
+        flex-shrink: 0;
+      }
+      #asm-tree-panel .asm-tree-row.asm-tree-group > .asm-tree-name {
+        color: var(--accent);
+      }
+      #asm-tree-panel .asm-tree-row .asm-tree-star {
+        color: var(--todo-pending);
+        margin-left: 4px;
+      }
+      #asm-tree-panel .asm-tree-row .asm-tree-lock {
+        margin-left: 4px;
+        font-size: 10px;
+      }
+
+      /* ============================================================
+         v0.5.5/v0.5.6: assembly frames - the frame is only chrome
+         (border, header, per-frame controls); its scheme contents are
+         rendered by the shared scheme primitives, so frame blocks reuse
+         the standard .node-group / .edge-* styles
+         ============================================================ */
+      .asm-frame .asm-frame-content {
+        pointer-events: auto;
+      }
+      .asm-frame-header-btn {
+        cursor: pointer;
+      }
+      .asm-frame-header-btn:hover {
+        filter: brightness(1.25);
+      }
+      .asm-frame.asm-frame-unsaved > .asm-frame-body {
+        stroke: var(--todo-pending);
+      }
+      .asm-frame.asm-frame-unsaved > .asm-frame-header-bg {
+        fill: rgba(255, 107, 107, 0.18);
+      }
+      .asm-collapsed-frame {
+        cursor: move;
+      }
+      .asm-collapsed-frame:hover > .asm-collapsed-shape {
+        stroke: var(--accent);
+      }
+      #asm-add-btn.asm-add-btn-sub {
+        white-space: normal;
+        line-height: 1.3;
+      }
+
+      /* ==================== v0.5.13: движок паттерновой раскладки ==================== */
+      /* Пиктограммы типов привязки (стопка / ряд / радиус) под родительским блоком */
+      #layout-layer {
+        pointer-events: none;
+      }
+      #layout-layer .vp-lay-pict {
+        pointer-events: auto;
+      }
+      .vp-lay-pict-bg {
+        fill: var(--bg-secondary);
+        stroke: var(--border-color);
+        stroke-width: 1;
+        filter: drop-shadow(0 1px 3px var(--shadow));
+      }
+      .vp-lay-pict-fg {
+        fill: var(--text-secondary);
+      }
+      .vp-lay-pict-dot {
+        fill: var(--text-secondary);
+      }
+      .vp-lay-pict:hover .vp-lay-pict-bg,
+      .vp-lay-pict-hover .vp-lay-pict-bg {
+        stroke: var(--accent);
+        fill: var(--accent-bg);
+      }
+      .vp-lay-pict:hover .vp-lay-pict-fg,
+      .vp-lay-pict-hover .vp-lay-pict-fg,
+      .vp-lay-pict:hover .vp-lay-pict-dot,
+      .vp-lay-pict-hover .vp-lay-pict-dot {
+        fill: var(--accent);
+      }
+      /* Точки привязки (места для постановки блока в группу) */
+      .vp-lay-point-glow {
+        fill: var(--accent-bg);
+        stroke: var(--accent);
+        stroke-width: 1;
+        opacity: 0.85;
+        filter: drop-shadow(0 0 6px var(--accent));
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: opacity 0.12s ease, transform 0.12s ease;
+      }
+      .vp-lay-point-core {
+        fill: var(--accent);
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.12s ease;
+      }
+      /* v0.5.14: точка под курсором светится заметно сильнее (пульсация +
+      увеличение) — явное подтверждение попадания в радиус привязки */
+      @keyframes vpPointPulse {
+        0% { transform: scale(1.25); opacity: 1; }
+        50% { transform: scale(1.55); opacity: 1; }
+        100% { transform: scale(1.25); opacity: 1; }
+      }
+      .vp-lay-point-hover .vp-lay-point-glow {
+        opacity: 1;
+        stroke-width: 2;
+        animation: vpPointPulse 0.9s ease-in-out infinite;
+        filter: drop-shadow(0 0 12px var(--accent)) drop-shadow(0 0 20px var(--accent));
+      }
+      .vp-lay-point-hover .vp-lay-point-core {
+        transform: scale(1.5);
+      }
+      /* v0.5.14: кликабельные точки смены модификатора (жест 2) */
+      #layout-layer .vp-lay-point-clickable {
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      /* v0.5.15: точки привязки СУЩЕСТВУЮЩИХ групп — другой цвет (зелёный):
+      видно, какие точки ведут в уже созданную группу, а какие — в новую */
+      .vp-lay-point-existing .vp-lay-point-glow {
+        fill: var(--todo-done-bg, rgba(107, 203, 119, 0.18));
+        stroke: var(--todo-done, #6bcb77);
+        filter: drop-shadow(0 0 6px var(--todo-done, #6bcb77));
+      }
+      .vp-lay-point-existing .vp-lay-point-core {
+        fill: var(--todo-done, #6bcb77);
+      }
+      .vp-lay-point-existing.vp-lay-point-hover .vp-lay-point-glow {
+        filter: drop-shadow(0 0 12px var(--todo-done, #6bcb77)) drop-shadow(0 0 20px var(--todo-done, #6bcb77));
+      }
+      .vp-lay-point-label {
+        font-size: 9px;
+        fill: var(--text-secondary);
+        paint-order: stroke;
+        stroke: var(--bg-secondary);
+        stroke-width: 2.5px;
+      }
+      /* Отладочная визуализация групп и неявных паттернов */
+      .vp-lay-debug-slot {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.2;
+        stroke-dasharray: 3 2;
+      }
+      .vp-lay-debug-text {
+        font-size: 9px;
+        fill: var(--text-muted);
+      }
+      .vp-lay-debug-line {
+        stroke: var(--accent);
+        stroke-width: 1;
+        stroke-dasharray: 4 3;
+        opacity: 0.5;
+      }
+
+      /* ============ v0.5.16: панель настроек расположения группы ============ */
+      /* Открывается кликом по значку типа привязки под материнским блоком.
+         «Хваталки» регулируют индивидуальные параметры ЭТОЙ группы дискретно
+         (шаг 20 px / 10°) с динамической подстройкой остальных блоков. */
+      #vp-tune-panel {
+        position: fixed;
+        z-index: 2400;
+        width: 252px;
+        max-height: 70vh;
+        overflow-y: auto;
+        background: var(--modal-bg, #fff);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        padding: 10px 12px;
+        font-size: 12px;
+        user-select: none;
+      }
+      #vp-tune-panel .vp-tune-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      #vp-tune-panel .vp-tune-title {
+        flex: 1;
+        font-weight: 600;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #vp-tune-panel .vp-tune-head-btn {
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border-radius: 6px;
+        font-size: 11px;
+        line-height: 1;
+        padding: 3px 7px;
+        cursor: pointer;
+        flex: 0 0 auto;
+      }
+      #vp-tune-panel .vp-tune-head-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      #vp-tune-panel .vp-tune-head-btn.active {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-bg);
+      }
+      #vp-tune-panel .vp-tune-hint {
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--text-muted, var(--text-secondary));
+        margin-bottom: 7px;
+      }
+      #vp-tune-panel .vp-tune-mods {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      #vp-tune-panel .vp-tune-mod-chip {
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        border-radius: 6px;
+        font-size: 10.5px;
+        line-height: 1.2;
+        padding: 3px 7px;
+        cursor: pointer;
+      }
+      #vp-tune-panel .vp-tune-mod-chip:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      #vp-tune-panel .vp-tune-mod-chip.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      #vp-tune-panel .vp-tune-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 9px;
+      }
+      #vp-tune-panel .vp-tune-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #vp-tune-panel .vp-tune-label {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #vp-tune-panel .vp-tune-val {
+        min-width: 72px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-secondary);
+        flex: 0 0 auto;
+      }
+      #vp-tune-panel .vp-tune-grab {
+        width: 28px;
+        height: 22px;
+        border-radius: 5px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-secondary);
+        cursor: ew-resize;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex: 0 0 auto;
+        transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+      }
+      #vp-tune-panel .vp-tune-grab:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #vp-tune-panel .vp-tune-grab.vp-tune-grab-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      #vp-tune-panel .vp-tune-reset {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        border-radius: 7px;
+        padding: 6px 8px;
+        font-size: 11.5px;
+        cursor: pointer;
+      }
+      #vp-tune-panel .vp-tune-reset:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ============================================================
+         v0.6.5: ОБЩЕЕ МЕНЮ НАСТРОЕК ПРИЛОЖЕНИЯ (#app-settings-modal)
+         ============================================================ */
+      #app-settings-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 3000;
+        align-items: center;
+        justify-content: center;
+      }
+      #app-settings-overlay.active {
+        display: flex;
+      }
+      #app-settings-modal {
+        width: 460px;
+        max-width: calc(100vw - 40px);
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+        background: var(--modal-bg, var(--bg-secondary));
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 0 8px 30px var(--shadow);
+        padding: 14px 16px;
+      }
+      #app-settings-modal h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: var(--accent);
+      }
+      #app-settings-modal .as-section {
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        background: var(--bg-tertiary);
+      }
+      #app-settings-modal .as-section-title {
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+      #app-settings-modal .as-field {
+        margin-bottom: 8px;
+      }
+      #app-settings-modal .as-field:last-child {
+        margin-bottom: 0;
+      }
+      #app-settings-modal .as-field > label {
+        display: block;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 3px;
+      }
+      #app-settings-modal select,
+      #app-settings-modal input[type="date"] {
+        width: 100%;
+        background: var(--bg-input);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 4px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+      #app-settings-modal .as-weekend-days {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        margin-top: 6px;
+        padding: 6px 8px;
+        background: var(--bg-input);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+      }
+      #app-settings-modal .as-weekend-days label {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        color: var(--text-primary);
+        cursor: pointer;
+        margin: 0;
+      }
+      #app-settings-modal .as-weekend-days input {
+        width: auto;
+        margin: 0;
+        cursor: pointer;
+      }
+      #app-settings-modal .as-weekend-days.disabled {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      #app-settings-modal .as-hint {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+      #app-settings-modal .as-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+      /* v0.6.5: убрано задвоение display в #anp-mini-expand */

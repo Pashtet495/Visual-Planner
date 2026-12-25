@@ -156,6 +156,14 @@
 .vp-att-row:hover {
   border-color: var(--border-hover);
 }
+/* v0.5.11: OS file-type icon of the attachment (the app that opens it) */
+.vp-att-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+}
 .vp-att-name {
   color: var(--accent);
   cursor: pointer;
@@ -321,4 +329,118 @@
   padding: 10px 14px;
   border-top: 1px solid var(--border-color);
   background: var(--bg-secondary);
+}
+
+/* ============================================================
+   v0.5.2: deeplinks (custom URL protocols)
+   ============================================================ */
+
+/* Gear button for protocol configuration (also used in the
+   attachment modal as a full-size button) */
+.vp-att-btn.vp-att-gear {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* Default gear state: protocol needs configuration (amber) */
+.vp-att-gear.vp-att-gear-btn-warning,
+button.vp-att-gear:not(.vp-att-gear-ok) {
+  color: #e0a53c;
+}
+
+/* Green gear: protocol is already configured/registered,
+   nothing else to set up. Uses the theme's green family
+   (--todo-done: #6bcb77 in the dark theme, #16a34a in light). */
+.vp-att-gear.vp-att-gear-ok,
+button.vp-att-gear.vp-att-gear-ok {
+  color: var(--todo-done, #3fae5a);
+}
+
+.vp-att-gear.vp-att-gear-ok:hover,
+button.vp-att-gear.vp-att-gear-ok:hover {
+  color: var(--todo-done, #3fae5a);
+  filter: brightness(1.15);
+}
+
+/* Deeplink names get a subtle link-like underline */
+.vp-att-name.vp-att-name-deeplink {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+/* Protocol settings modal is a bit wider than the attachment modal */
+.vp-attach-modal.vp-deeplink-modal {
+  min-width: 480px;
+  max-width: 620px;
+}
+
+/* OS registration status line */
+.vp-deeplink-status {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary, #b8c0cc);
+}
+
+.vp-deeplink-status.status-ok {
+  color: var(--todo-done, #3fae5a);
+}
+
+.vp-deeplink-status.status-bad {
+  color: #e0a53c;
+}
+
+.vp-deeplink-status.status-unknown {
+  color: var(--text-muted, #9aa3b0);
+}
+
+/* Handler choice radios */
+.vp-deeplink-radios {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.vp-deeplink-radio-label {
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.vp-deeplink-radios input[type="radio"] {
+  margin-right: 6px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Executable block (indented under the "custom app" radio) */
+.vp-deeplink-exe-block {
+  margin: 0 0 10px 22px;
+  padding: 10px;
+  border-left: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.vp-deeplink-exe-block .vp-attach-field {
+  margin-bottom: 8px;
+}
+
+.vp-deeplink-exe-block .vp-attach-field:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline warning when "system handler" is chosen but the protocol
+   is not registered in Windows */
+.vp-deeplink-warn {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e0a53c;
+  background: rgba(224, 165, 60, 0.12);
+  border: 1px solid rgba(224, 165, 60, 0.4);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
 }
